@@ -5,13 +5,17 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reference</title>
+<link rel="icon" type="image/png" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{--bg:#f6f5f1;--card:#fff;--ink:#1d2433;--muted:#667085;--line:#e3e1da;--accent:#2f5d8a}
 @media (prefers-color-scheme:dark){:root{--bg:#16181d;--card:#1f232b;--ink:#e6e8ec;--muted:#98a2b3;--line:#2e333d;--accent:#7fb0e0}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:720px;margin:0 auto;padding:40px 18px}
-h1{font-size:26px;margin:0 0 4px}
+h1{font-size:26px;margin:0 0 4px;display:flex;align-items:center;gap:14px}
+h1 img{width:56px;height:56px;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.3)}
 p.sub{color:var(--muted);margin:0 0 24px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
 a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;color:inherit;text-decoration:none}
@@ -21,7 +25,7 @@ a.card:hover,a.card:focus{border-color:var(--accent);outline:none}
 </head>
 <body>
 <main>
-<h1>Reference</h1>
+<h1><img src="icons/logo-header.png" alt="">Reference</h1>
 <p class="sub">Training logs, reading and useful resources.</p>
 <div class="grid">
 <a class="card" href="running.html"><div class="ic">🏃</div><div class="t">Running</div><div class="d">Running log</div></a>
