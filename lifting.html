@@ -575,6 +575,7 @@
 
 </main>
 
+<script src="ref-sync.js"></script>
 <script>
 // ═══════════════════════════════════════════════
 // TIERS  (index 0 = Untrained … 7 = World Class)
@@ -781,7 +782,7 @@ const STORE_KEY = 'lifting_v3';
 let state = (() => { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch { return {}; } })();
 let activeRep = state.__rep || 5;
 
-function save() { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+function save() { state.__t = Date.now(); localStorage.setItem(STORE_KEY, JSON.stringify(state)); if (window.RefSync) RefSync.changed(); }
 
 function getBW()  { return parseFloat(document.getElementById('bwInput').value)  || REF_BW_LBS; }
 function getAge() { return parseFloat(document.getElementById('ageInput').value) || REF_AGE; }
@@ -1349,6 +1350,9 @@ document.addEventListener('DOMContentLoaded', () => {
   buildChartTierStrip();
   refreshAll();
   drawAllMiniCharts();
+  // ── Sync between devices (ref-sync.js): the most recently edited copy wins ──
+  if (window.RefSync) RefSync.init({ file: 'lifting.json', key: STORE_KEY, onRemote: () => location.reload(),
+    merge: (a, b) => ((a.__t || a.__updated || 0) >= (b.__t || b.__updated || 0) ? a : b) });
 });
 </script>
 </body>

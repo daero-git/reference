@@ -833,6 +833,7 @@
   Running Log · <a href="index.html">Family Reference Library</a> · Updated via browser
 </div>
 
+<script src="ref-sync.js"></script>
 <script>
 // ── Data ──────────────────────────────────────────────────────────────────
 const DISTANCES = ['5K','10K','21K','42K'];
@@ -1022,6 +1023,7 @@ function loadData() {
 }
 function saveData(data) {
   localStorage.setItem('running_log', JSON.stringify(data));
+  if (window.RefSync) RefSync.changed();
 }
 
 // ── Seed initial entry ────────────────────────────────────────────────────
@@ -1190,6 +1192,7 @@ function deleteEntry(dist, id) {
   if (!confirm('Delete this entry?')) return;
   const data = loadData();
   data[dist] = (data[dist] || []).filter(r => r.id !== id);
+  (data.__del = data.__del || {})[id] = Date.now();   // remembered so sync doesn't bring it back
   saveData(data);
   render();
 }
@@ -1197,6 +1200,22 @@ function deleteEntry(dist, id) {
 // ── Init ──────────────────────────────────────────────────────────────────
 seedInitial();
 render();
+// ── Sync between devices (ref-sync.js): runs from both sides are kept; deletions are remembered ──
+if (window.RefSync) RefSync.init({ file: 'running.json', key: 'running_log', onRemote: render, merge: (a, b) => {
+  const del = Object.assign({}, b.__del || {}, a.__del || {}), out = { __del: del };
+  const keyOf = r => [r.month, r.timeSec, (r.notes || '').trim()].join('|');
+  new Set([...Object.keys(a), ...Object.keys(b)]).forEach(dist => {
+    if (dist === '__del') return;
+    const seen = new Map();
+    [...(a[dist] || []), ...(b[dist] || [])].forEach(r => {
+      if (del[r.id]) return;
+      const k = keyOf(r), p = seen.get(k);   // same run entered on two devices (e.g. the seed entry): keep one
+      if (!p || r.id < p.id) seen.set(k, r);
+    });
+    out[dist] = [...seen.values()].sort((x, y) => x.id - y.id);
+  });
+  return out;
+} });
 </script>
 </body>
 </html>
