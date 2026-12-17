@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Running Log — Burrill Troup</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #0f1a0f;
+    --panel:     #162416;
+    --border:    #2e4a2e;
+    --gold:      #c9a84c;
+    --gold-dim:  #8a6f30;
+    --green:     #4a8c4a;
+    --green-dim: #2e5a2e;
+    --text:      #d4c9a8;
+    --text-dim:  #8a7f68;
+    --red:       #8b3a3a;
+    --red-light: #c96060;
+    --accent:    #1e3a1e;
+    --shadow:    rgba(0,0,0,0.6);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IM Fell English', Georgia, serif;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(74,140,74,0.04) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(201,168,76,0.03) 0%, transparent 60%);
+  }
+
+  /* ── Banner ── */
+  .banner {
+    background: linear-gradient(180deg, #0a120a 0%, #162416 60%, #0f1a0f 100%);
+    border-bottom: 2px solid var(--gold-dim);
+    padding: 18px 24px 14px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+  }
+  .banner::after {
+    content: '';
+    position: absolute;
+    bottom: -5px; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+  }
+  .banner-icon {
+    font-size: 2rem;
+    line-height: 1;
+  }
+  .banner-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.15rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-shadow: 0 0 20px rgba(201,168,76,0.3);
+  }
+  .banner-sub {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .banner-nav {
+    margin-left: auto;
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    color: var(--text-dim);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .banner-nav:hover { color: var(--gold); border-color: var(--gold-dim); }
+
+  /* ── Layout ── */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px 16px 60px;
+  }
+
+  /* ── PRs Section ── */
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 10px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pr-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  @media(max-width:600px) { .pr-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .pr-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 12px 10px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .pr-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+  }
+  .pr-dist {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .pr-time {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .pr-pace {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    margin-top: 2px;
+    font-style: italic;
+  }
+  .pr-year {
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    color: var(--text-dim);
+    margin-top: 4px;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── Goals Section ── */
+  .goals-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  @media(max-width:500px) { .goals-grid { grid-template-columns: 1fr; } }
+
+  .goal-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 14px 14px 10px;
+  }
+  .goal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+  }
+  .goal-dist {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+  .goal-deadline {
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+  }
+  .goal-times {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 0.75rem;
+  }
+  .goal-current { color: var(--text-dim); }
+  .goal-current strong { color: var(--text); font-style: normal; font-size: 0.95rem; }
+  .goal-arrow { color: var(--border); font-size: 0.9rem; }
+  .goal-target strong { color: var(--green); font-size: 0.95rem; }
+  .goal-target { color: var(--text-dim); text-align: right; }
+
+  /* Progress bar */
+  .progress-track {
+    background: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    height: 8px;
+    overflow: hidden;
+    margin-bottom: 4px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green-dim), var(--green));
+    border-radius: 2px;
+    transition: width 0.6s ease;
+    position: relative;
+  }
+  .progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 3px; height: 100%;
+    background: rgba(255,255,255,0.3);
+  }
+  .progress-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.5rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-align: right;
+  }
+
+  /* ── Log Table ── */
+  .log-section { margin-bottom: 28px; }
+
+  .distance-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    padding: 8px 12px;
+    background: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: 3px 3px 0 0;
+    user-select: none;
+  }
+  .distance-header:hover { background: var(--green-dim); }
+  .dist-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+  }
+  .dist-best {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    font-style: italic;
+  }
+  .dist-caret {
+    font-size: 0.6rem;
+    color: var(--text-dim);
+    transition: transform 0.25s;
+  }
+  .dist-caret.open { transform: rotate(180deg); }
+
+  .log-body {
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 3px 3px;
+    overflow: hidden;
+  }
+  .log-body.collapsed { display: none; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.75rem;
+  }
+  thead tr {
+    background: rgba(0,0,0,0.3);
+    border-bottom: 1px solid var(--border);
+  }
+  thead th {
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.12em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    padding: 7px 10px;
+    text-align: left;
+    font-weight: 400;
+  }
+  thead th:last-child { text-align: right; }
+
+  tbody tr {
+    border-bottom: 1px solid rgba(46,74,46,0.4);
+    transition: background 0.15s;
+  }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: rgba(74,140,74,0.07); }
+
+  td {
+    padding: 7px 10px;
+    color: var(--text);
+  }
+  td:last-child { text-align: right; }
+
+  .td-month {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+  }
+  .td-time {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    color: var(--text);
+  }
+  .td-time.is-pb { color: var(--gold); }
+  .td-pace { color: var(--text-dim); font-style: italic; }
+  .td-notes { color: var(--text-dim); font-size: 0.7rem; max-width: 160px; }
+
+  .badge-pb {
+    display: inline-block;
+    font-family: 'Cinzel', serif;
+    font-size: 0.45rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    border: 1px solid var(--gold-dim);
+    border-radius: 2px;
+    padding: 1px 4px;
+    margin-left: 5px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .badge-goal {
+    display: inline-block;
+    font-family: 'Cinzel', serif;
+    font-size: 0.45rem;
+    letter-spacing: 0.1em;
+    color: var(--green);
+    border: 1px solid var(--green-dim);
+    border-radius: 2px;
+    padding: 1px 4px;
+    margin-left: 5px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+
+  /* Add entry */
+  .add-row td {
+    padding: 6px 10px;
+    background: rgba(0,0,0,0.2);
+  }
+  .add-row input, .add-row select {
+    background: var(--accent);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'IM Fell English', serif;
+    font-size: 0.75rem;
+    padding: 3px 6px;
+    border-radius: 2px;
+    width: 100%;
+  }
+  .add-row input:focus, .add-row select:focus {
+    outline: none;
+    border-color: var(--gold-dim);
+  }
+  .btn-add {
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    background: var(--accent);
+    border: 1px solid var(--gold-dim);
+    border-radius: 2px;
+    padding: 4px 10px;
+    cursor: pointer;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+  .btn-add:hover { background: var(--green-dim); }
+
+  .btn-delete {
+    background: none;
+    border: none;
+    color: var(--red-light);
+    cursor: pointer;
+    font-size: 0.7rem;
+    opacity: 0.4;
+    padding: 0 4px;
+    transition: opacity 0.2s;
+  }
+  .btn-delete:hover { opacity: 1; }
+
+  /* Percentile indicator */
+  .percentile-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+    font-size: 0.68rem;
+  }
+  .pct-badge {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    padding: 2px 7px;
+    border-radius: 2px;
+    border: 1px solid var(--border);
+    background: var(--accent);
+  }
+  .pct-badge.current { color: var(--text-dim); }
+  .pct-badge.goal-pct { color: var(--gold); border-color: var(--gold-dim); }
+  .pct-arrow { color: var(--border); font-size: 0.8rem; }
+  .pct-scale {
+    width: 100%;
+    height: 4px;
+    background: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    margin-top: 5px;
+    position: relative;
+    overflow: visible;
+  }
+  .pct-scale-fill {
+    position: absolute;
+    top: 0; bottom: 0; left: 0;
+    background: linear-gradient(90deg, var(--green-dim), var(--green));
+    border-radius: 2px;
+  }
+  .pct-marker {
+    position: absolute;
+    top: -3px;
+    width: 2px;
+    height: 10px;
+    border-radius: 1px;
+    transform: translateX(-50%);
+  }
+  .pct-marker.current { background: var(--text-dim); }
+  .pct-marker.goal-m  { background: var(--gold); }
+  .pct-label-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.5rem;
+    color: var(--text-dim);
+    letter-spacing: 0.06em;
+  }
+
+  /* Percentile reference table */
+  .pct-table-wrap {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .pct-table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    padding: 8px 14px;
+    background: var(--accent);
+    user-select: none;
+  }
+  .pct-table-header:hover { background: var(--green-dim); }
+  .pct-table-body { display: none; }
+  .pct-table-body.open { display: block; }
+  .pct-ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.72rem;
+  }
+  .pct-ref-table th {
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    color: var(--gold-dim);
+    letter-spacing: 0.12em;
+    padding: 6px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-weight: 400;
+    text-transform: uppercase;
+  }
+  .pct-ref-table td {
+    padding: 6px 14px;
+    border-bottom: 1px solid rgba(46,74,46,0.3);
+    color: var(--text);
+  }
+  .pct-ref-table tr:last-child td { border-bottom: none; }
+  .pct-ref-table tr.row-highlight td { background: rgba(201,168,76,0.07); color: var(--gold); }
+  .pct-ref-table tr.row-goal td { background: rgba(74,140,74,0.07); color: var(--green); }
+  .pct-ref-table tr:hover td { background: rgba(74,140,74,0.06); }
+  .pct-ref-table .td-pct { font-family: 'Cinzel', serif; font-size: 0.65rem; color: var(--text-dim); }
+  .pct-ref-table .td-time-ref { font-family: 'Cinzel', serif; font-size: 0.8rem; }
+  .pct-ref-table .td-pace-ref { font-style: italic; color: var(--text-dim); }
+  .pct-ref-table .td-flag { font-size: 0.6rem; color: var(--text-dim); font-style: italic; }
+
+  /* Pace guide */
+  .pace-guide {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 14px;
+    margin-bottom: 24px;
+  }
+  .pace-guide-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  @media(max-width:600px) { .pace-guide-grid { grid-template-columns: repeat(2,1fr); } }
+  .pace-item {
+    text-align: center;
+    padding: 8px 4px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: var(--accent);
+  }
+  .pace-dist {
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    color: var(--gold-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .pace-val {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    color: var(--green);
+  }
+  .pace-note {
+    font-size: 0.6rem;
+    color: var(--text-dim);
+    margin-top: 2px;
+    font-style: italic;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 40px;
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    font-size: 0.5rem;
+    letter-spacing: 0.15em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+  }
+  .footer a { color: var(--gold-dim); text-decoration: none; }
+  .footer a:hover { color: var(--gold); }
+</style>
+</head>
+<body>
+
+<div class="banner">
+  <div class="banner-icon">🏃</div>
+  <div>
+    <div class="banner-title">Running Log</div>
+    <div class="banner-sub">Skill Reference · Distance & Pace Tracking</div>
+  </div>
+  <a href="index.html" class="banner-nav">← Library</a>
+</div>
+
+<div class="container">
+
+  <!-- PRs -->
+  <div class="section-title">Personal Records — All Time</div>
+  <div class="pr-grid">
+    <div class="pr-card">
+      <div class="pr-dist">5 km</div>
+      <div class="pr-time">18:30</div>
+      <div class="pr-pace">3:42 / km</div>
+      <div class="pr-year">2009</div>
+    </div>
+    <div class="pr-card">
+      <div class="pr-dist">10 km</div>
+      <div class="pr-time">38:50</div>
+      <div class="pr-pace">3:53 / km</div>
+      <div class="pr-year">2009</div>
+    </div>
+    <div class="pr-card">
+      <div class="pr-dist">21.1 km</div>
+      <div class="pr-time">1:50:14</div>
+      <div class="pr-pace">5:14 / km</div>
+      <div class="pr-year">May 2012</div>
+    </div>
+    <div class="pr-card">
+      <div class="pr-dist">42.2 km</div>
+      <div class="pr-time">4:45:00</div>
+      <div class="pr-pace">6:44 / km</div>
+      <div class="pr-year">2017</div>
+    </div>
+  </div>
+
+  <!-- Goals -->
+  <div class="section-title">Active Goals — Sep 2026</div>
+  <div class="goals-grid">
+    <div class="goal-card">
+      <div class="goal-header">
+        <span class="goal-dist">5 km</span>
+        <span class="goal-deadline">Target: Sep 2026</span>
+      </div>
+      <div class="goal-times">
+        <div class="goal-current">Current<br><strong id="g5k-current">29:58</strong></div>
+        <div class="goal-arrow">→</div>
+        <div class="goal-target">Goal<br><strong>23:00</strong></div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="prog-5k" style="width:0%"></div>
+      </div>
+      <div class="progress-label" id="prog-5k-label"></div>
+      <!-- Percentile indicator -->
+      <div class="percentile-row" style="margin-top:10px;">
+        <span class="pct-badge current" id="pct-current-badge">~41st pct</span>
+        <span class="pct-arrow">→</span>
+        <span class="pct-badge goal-pct">~10th pct</span>
+      </div>
+      <div class="pct-scale" style="margin-top:6px;">
+        <div class="pct-scale-fill" id="pct-scale-fill"></div>
+        <div class="pct-marker goal-m" style="left:10%" title="Goal: 23:00 ≈ 10th pct"></div>
+        <div class="pct-marker current" id="pct-marker-current" style="left:41%" title="Current"></div>
+      </div>
+      <div class="pct-label-row">
+        <span>1st (elite)</span><span>50th (median)</span><span>90th (slower)</span>
+      </div>
+    </div>
+    <div class="goal-card">
+      <div class="goal-header">
+        <span class="goal-dist">10 km</span>
+        <span class="goal-deadline">Target: Sep 2026</span>
+      </div>
+      <div class="goal-times">
+        <div class="goal-current">Current<br><strong id="g10k-current">—</strong></div>
+        <div class="goal-arrow">→</div>
+        <div class="goal-target">Goal<br><strong>45:11</strong></div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="prog-10k" style="width:0%"></div>
+      </div>
+      <div class="progress-label" id="prog-10k-label"></div>
+      <!-- Percentile indicator -->
+      <div class="percentile-row" style="margin-top:10px;">
+        <span class="pct-badge current" id="pct10k-current-badge">No runs yet</span>
+        <span class="pct-arrow">→</span>
+        <span class="pct-badge goal-pct">~10th pct</span>
+      </div>
+      <div class="pct-scale" style="margin-top:6px;">
+        <div class="pct-scale-fill" id="pct10k-scale-fill"></div>
+        <div class="pct-marker goal-m" style="left:10%" title="Goal: 45:11 ≈ 10th pct"></div>
+        <div class="pct-marker current" id="pct10k-marker-current" style="left:50%;display:none;" title="Current"></div>
+      </div>
+      <div class="pct-label-row">
+        <span>1st (elite)</span><span>50th (median)</span><span>90th (slower)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skill Level -->
+  <div class="section-title">5K Skill Level</div>
+  <div style="background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:14px 16px;margin-bottom:24px;display:flex;align-items:center;gap:20px;">
+    <div style="text-align:center;min-width:70px;">
+      <div style="font-family:'Cinzel',serif;font-size:0.5rem;letter-spacing:0.15em;color:var(--gold-dim);text-transform:uppercase;margin-bottom:4px;">Skill Level</div>
+      <div style="font-family:'Cinzel',serif;font-size:2.4rem;font-weight:700;color:var(--gold);line-height:1;" id="skill-level-num">59</div>
+      <div style="font-family:'Cinzel',serif;font-size:0.5rem;color:var(--text-dim);letter-spacing:0.1em;margin-top:2px;" id="skill-level-label">Competent</div>
+    </div>
+    <div style="flex:1;">
+      <div style="display:flex;justify-content:space-between;font-family:'Cinzel',serif;font-size:0.55rem;color:var(--text-dim);letter-spacing:0.08em;margin-bottom:5px;">
+        <span>1 — Beginner</span><span>50 — Median</span><span>99 — Elite</span>
+      </div>
+      <div style="background:var(--accent);border:1px solid var(--border);border-radius:2px;height:12px;position:relative;overflow:visible;">
+        <div id="skill-bar-fill" style="height:100%;border-radius:2px;background:linear-gradient(90deg,var(--green-dim),var(--green),var(--gold));transition:width 0.6s ease;width:59%;"></div>
+        <div id="skill-goal-marker" style="position:absolute;top:-3px;height:18px;width:2px;background:var(--gold);border-radius:1px;left:90%;transform:translateX(-50%);" title="Goal: skill 90"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-family:'Cinzel',serif;font-size:0.5rem;color:var(--text-dim);letter-spacing:0.08em;margin-top:4px;">
+        <span id="skill-pct-note">~41st percentile → Skill 59</span>
+        <span style="color:var(--gold-dim);">Goal: Skill 90 (10th pct)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pace Guide -->
+  <div class="pace-guide">
+    <div class="section-title" style="margin-bottom:0">Goal Pace Reference</div>
+    <div style="font-size:0.7rem; color:var(--text-dim); font-style:italic; margin: 6px 0 0;">
+      5K goal (23:00) requires 4:36/km · 10K goal (45:11) requires 4:31/km. Implied splits:
+    </div>
+    <div class="pace-guide-grid">
+      <div class="pace-item">
+        <div class="pace-dist">5 km goal</div>
+        <div class="pace-val">23:00</div>
+        <div class="pace-note">4:36 / km</div>
+      </div>
+      <div class="pace-item">
+        <div class="pace-dist">10 km goal</div>
+        <div class="pace-val">45:11</div>
+        <div class="pace-note">4:31 / km</div>
+      </div>
+      <div class="pace-item">
+        <div class="pace-dist">21.1 km</div>
+        <div class="pace-val">1:35:27</div>
+        <div class="pace-note">4:31 implied</div>
+      </div>
+      <div class="pace-item">
+        <div class="pace-dist">Both goals</div>
+        <div class="pace-val">10th pct</div>
+        <div class="pace-note">Top 10% male</div>
+      </div>
+    </div>
+  </div>
+
+  </div>
+
+  <!-- Treadmill Conversion -->
+  <div class="pct-table-wrap" style="margin-bottom:24px;">
+    <div class="pct-table-header" onclick="this.nextElementSibling.classList.toggle('open');this.querySelector('.dist-caret').classList.toggle('open')">
+      <span class="dist-label" style="font-size:0.7rem;">Treadmill Speed Reference</span>
+      <span style="display:flex;align-items:center;gap:10px;">
+        <span style="font-size:0.6rem;color:var(--text-dim);font-style:italic;">km/h · mph · min/km</span>
+        <span class="dist-caret open">▲</span>
+      </span>
+    </div>
+    <div class="pct-table-body open">
+      <table class="pct-ref-table">
+        <thead><tr>
+          <th>km/h</th>
+          <th>mph</th>
+          <th>min / km</th>
+          <th>min / mile</th>
+          <th></th>
+        </tr></thead>
+        <tbody>
+          <tr><td class="td-pct">17.1</td><td class="td-time-ref">10.6</td><td class="td-pace-ref">3:30</td><td class="td-pace-ref">5:39</td><td class="td-flag" style="color:var(--gold-dim);">1st pct 5K</td></tr>
+          <tr><td class="td-pct">16.0</td><td class="td-time-ref">9.9</td><td class="td-pace-ref">3:45</td><td class="td-pace-ref">6:02</td><td class="td-flag"></td></tr>
+          <tr><td class="td-pct">15.0</td><td class="td-time-ref">9.3</td><td class="td-pace-ref">4:00</td><td class="td-pace-ref">6:26</td><td class="td-flag"></td></tr>
+          <tr><td class="td-pct">14.1</td><td class="td-time-ref">8.8</td><td class="td-pace-ref">4:15</td><td class="td-pace-ref">6:50</td><td class="td-flag"></td></tr>
+          <tr class="row-goal"><td class="td-pct">13.3</td><td class="td-time-ref">8.3</td><td class="td-pace-ref">4:31</td><td class="td-pace-ref">7:16</td><td class="td-flag">← 10K goal pace</td></tr>
+          <tr class="row-goal"><td class="td-pct">13.0</td><td class="td-time-ref">8.1</td><td class="td-pace-ref">4:37</td><td class="td-pace-ref">7:26</td><td class="td-flag">← 5K goal pace</td></tr>
+          <tr><td class="td-pct">12.0</td><td class="td-time-ref">7.5</td><td class="td-pace-ref">5:00</td><td class="td-pace-ref">8:03</td><td class="td-flag"></td></tr>
+          <tr><td class="td-pct">11.0</td><td class="td-time-ref">6.8</td><td class="td-pace-ref">5:27</td><td class="td-pace-ref">8:46</td><td class="td-flag"></td></tr>
+          <tr><td class="td-pct">10.0</td><td class="td-time-ref">6.2</td><td class="td-pace-ref">6:00</td><td class="td-pace-ref">9:39</td><td class="td-flag" style="color:var(--gold);">← Current pace</td></tr>
+          <tr><td class="td-pct">9.5</td><td class="td-time-ref">5.9</td><td class="td-pace-ref">6:19</td><td class="td-pace-ref">10:10</td><td class="td-flag"></td></tr>
+          <tr><td class="td-pct">9.0</td><td class="td-time-ref">5.6</td><td class="td-pace-ref">6:40</td><td class="td-pace-ref">10:44</td><td class="td-flag"></td></tr>
+          <tr><td class="td-pct">8.5</td><td class="td-time-ref">5.3</td><td class="td-pace-ref">7:04</td><td class="td-pace-ref">11:22</td><td class="td-flag"></td></tr>
+          <tr><td class="td-pct">8.0</td><td class="td-time-ref">5.0</td><td class="td-pace-ref">7:30</td><td class="td-pace-ref">12:04</td><td class="td-flag"></td></tr>
+          <tr><td class="td-pct">7.0</td><td class="td-time-ref">4.3</td><td class="td-pace-ref">8:34</td><td class="td-pace-ref">13:48</td><td class="td-flag"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Percentile Reference Tables -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px;" class="pct-tables-grid">
+
+    <!-- 5K -->
+    <div class="pct-table-wrap" style="margin-bottom:0;">
+      <div class="pct-table-header" onclick="togglePctTable('5k')">
+        <span class="dist-label" style="font-size:0.68rem;">5K Percentiles — Male</span>
+        <span style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:0.6rem;color:var(--text-dim);font-style:italic;" id="pct5k-summary">~41st · Goal ~10th</span>
+          <span class="dist-caret open" id="pct-caret-5k">▲</span>
+        </span>
+      </div>
+      <div class="pct-table-body open" id="pct-table-body-5k">
+        <table class="pct-ref-table">
+          <thead><tr><th>Pct</th><th>Time</th><th>Pace</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="td-pct">1st</td><td class="td-time-ref">17:30</td><td class="td-pace-ref">3:30/km</td><td class="td-flag">Elite</td></tr>
+            <tr class="row-goal"><td class="td-pct">10th</td><td class="td-time-ref">23:26</td><td class="td-pace-ref">4:41/km</td><td class="td-flag">← Goal</td></tr>
+            <tr><td class="td-pct">20th</td><td class="td-time-ref">26:04</td><td class="td-pace-ref">5:13/km</td><td class="td-flag"></td></tr>
+            <tr><td class="td-pct">30th</td><td class="td-time-ref">27:58</td><td class="td-pace-ref">5:36/km</td><td class="td-flag"></td></tr>
+            <tr><td class="td-pct">40th</td><td class="td-time-ref">29:41</td><td class="td-pace-ref">5:56/km</td><td class="td-flag"></td></tr>
+            <tr class="row-highlight" id="pct-your-row"><td class="td-pct" id="pct-your-pct">~41st</td><td class="td-time-ref" id="pct-your-time">29:58</td><td class="td-pace-ref" id="pct-your-pace">6:00/km</td><td class="td-flag">← You</td></tr>
+            <tr><td class="td-pct">50th</td><td class="td-time-ref">31:28</td><td class="td-pace-ref">6:18/km</td><td class="td-flag">Median</td></tr>
+            <tr><td class="td-pct">60th</td><td class="td-time-ref">33:28</td><td class="td-pace-ref">6:42/km</td><td class="td-flag"></td></tr>
+            <tr><td class="td-pct">70th</td><td class="td-time-ref">35:55</td><td class="td-pace-ref">7:11/km</td><td class="td-flag"></td></tr>
+            <tr><td class="td-pct">80th</td><td class="td-time-ref">39:21</td><td class="td-pace-ref">7:52/km</td><td class="td-flag"></td></tr>
+            <tr><td class="td-pct">90th</td><td class="td-time-ref">45:43</td><td class="td-pace-ref">9:09/km</td><td class="td-flag"></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 10K -->
+    <div class="pct-table-wrap" style="margin-bottom:0;">
+      <div class="pct-table-header" onclick="togglePctTable('10k')">
+        <span class="dist-label" style="font-size:0.68rem;">10K Percentiles — Male</span>
+        <span style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:0.6rem;color:var(--text-dim);font-style:italic;" id="pct10k-summary">Goal ~10th</span>
+          <span class="dist-caret open" id="pct-caret-10k">▲</span>
+        </span>
+      </div>
+      <div class="pct-table-body open" id="pct-table-body-10k">
+        <table class="pct-ref-table">
+          <thead><tr><th>Pct</th><th>Time</th><th>Pace</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="td-pct">1st</td><td class="td-time-ref">34:24</td><td class="td-pace-ref">3:26/km</td><td class="td-flag">Elite</td></tr>
+            <tr class="row-goal"><td class="td-pct">10th</td><td class="td-time-ref">45:11</td><td class="td-pace-ref">4:31/km</td><td class="td-flag">← Goal</td></tr>
+            <tr><td class="td-pct">20th</td><td class="td-time-ref">49:37</td><td class="td-pace-ref">4:58/km</td><td class="td-flag"></td></tr>
+            <tr><td class="td-pct">30th</td><td class="td-time-ref">52:28</td><td class="td-pace-ref">5:15/km</td><td class="td-flag"></td></tr>
+            <tr><td class="td-pct">40th</td><td class="td-time-ref">54:50</td><td class="td-pace-ref">5:29/km</td><td class="td-flag"></td></tr>
+            <tr><td class="td-pct">50th</td><td class="td-time-ref">57:15</td><td class="td-pace-ref">5:44/km</td><td class="td-flag">Median</td></tr>
+            <tr><td class="td-pct">60th</td><td class="td-time-ref">1:00:02</td><td class="td-pace-ref">6:00/km</td><td class="td-flag"></td></tr>
+            <tr id="pct10k-your-row" style="display:none;" class="row-highlight"><td class="td-pct" id="pct10k-your-pct">—</td><td class="td-time-ref" id="pct10k-your-time">—</td><td class="td-pace-ref" id="pct10k-your-pace">—</td><td class="td-flag">← You</td></tr>
+            <tr><td class="td-pct">70th</td><td class="td-time-ref">1:03:43</td><td class="td-pace-ref">6:22/km</td><td class="td-flag"></td></tr>
+            <tr><td class="td-pct">80th</td><td class="td-time-ref">1:09:13</td><td class="td-pace-ref">6:55/km</td><td class="td-flag"></td></tr>
+            <tr><td class="td-pct">90th</td><td class="td-time-ref">1:19:21</td><td class="td-pace-ref">7:56/km</td><td class="td-flag"></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+  <style>@media(max-width:580px){.pct-tables-grid{grid-template-columns:1fr!important;}}</style>
+
+  <!-- Distance Logs -->
+  <div class="section-title">Monthly Log — Best Runs per Distance</div>
+  <div id="log-container"></div>
+
+</div>
+
+<div class="footer" style="max-width:900px;margin:0 auto;padding:0 16px 40px;">
+  Running Log · <a href="index.html">Family Reference Library</a> · Updated via browser
+</div>
+
+<script>
+// ── Data ──────────────────────────────────────────────────────────────────
+const DISTANCES = ['5K','10K','21K','42K'];
+const DISTANCE_LABELS = { '5K':'5 km', '10K':'10 km', '21K':'21.1 km', '42K':'42.2 km' };
+
+// Goals in seconds (current best → goal)
+const GOALS = {
+  '5K': { current: toSec('29:58'), goal: toSec('23:00'), start: toSec('29:58') },
+  '10K': { current: null, goal: toSec('45:11'), start: toSec('60:00') },
+};
+
+const GOAL_ELEMENTS = {
+  '5K': { curr: 'g5k-current', bar: 'prog-5k', lbl: 'prog-5k-label' },
+  '10K': { curr: 'g10k-current', bar: 'prog-10k', lbl: 'prog-10k-label' },
+};
+
+function toSec(t) {
+  const parts = t.split(':').map(Number);
+  if (parts.length === 2) return parts[0]*60 + parts[1];
+  if (parts.length === 3) return parts[0]*3600 + parts[1]*60 + parts[2];
+  return 0;
+}
+function fmtTime(sec) {
+  if (!sec) return '—';
+  const h = Math.floor(sec/3600);
+  const m = Math.floor((sec%3600)/60);
+  const s = sec%60;
+  const mm = String(m).padStart(2,'0');
+  const ss = String(s).padStart(2,'0');
+  return h ? `${h}:${mm}:${ss}` : `${m}:${ss}`;
+}
+function calcPace(timeSec, distKm) {
+  const paceSecPerKm = timeSec / distKm;
+  const pm = Math.floor(paceSecPerKm/60);
+  const ps = Math.round(paceSecPerKm%60);
+  return `${pm}:${String(ps).padStart(2,'0')} / km`;
+}
+const DIST_KM = { '5K':5, '10K':10, '21K':21.1, '42K':42.2 };
+
+// ── Percentile lookup tables ──────────────────────────────────────────────
+const PCT_BENCHMARKS_5K = [
+  { pct: 1,  sec: toSec('17:30') },
+  { pct: 10, sec: toSec('23:26') },
+  { pct: 20, sec: toSec('26:04') },
+  { pct: 30, sec: toSec('27:58') },
+  { pct: 40, sec: toSec('29:41') },
+  { pct: 50, sec: toSec('31:28') },
+  { pct: 60, sec: toSec('33:28') },
+  { pct: 70, sec: toSec('35:55') },
+  { pct: 80, sec: toSec('39:21') },
+  { pct: 90, sec: toSec('45:43') },
+];
+
+const PCT_BENCHMARKS_10K = [
+  { pct: 1,  sec: toSec('34:24') },
+  { pct: 10, sec: toSec('45:11') },
+  { pct: 20, sec: toSec('49:37') },
+  { pct: 30, sec: toSec('52:28') },
+  { pct: 40, sec: toSec('54:50') },
+  { pct: 50, sec: toSec('57:15') },
+  { pct: 60, sec: toSec('1:00:02') },
+  { pct: 70, sec: toSec('1:03:43') },
+  { pct: 80, sec: toSec('1:09:13') },
+  { pct: 90, sec: toSec('1:19:21') },
+];
+
+function estimatePercentile(sec, benchmarks) {
+  if (sec <= benchmarks[0].sec) return 1;
+  if (sec >= benchmarks[benchmarks.length-1].sec) return 92;
+  for (let i = 0; i < benchmarks.length - 1; i++) {
+    const a = benchmarks[i], b = benchmarks[i+1];
+    if (sec >= a.sec && sec <= b.sec) {
+      const frac = (sec - a.sec) / (b.sec - a.sec);
+      return Math.round(a.pct + frac * (b.pct - a.pct));
+    }
+  }
+  return 50;
+}
+
+// Skill level: invert percentile rank
+// pct 1 → skill 99, pct 10 → skill 90, pct 41 → skill 59, pct 90 → skill 10
+function pctToSkill(pct) { return Math.max(1, Math.min(99, 100 - pct)); }
+
+function skillLabel(skill) {
+  if (skill >= 95) return 'Master';
+  if (skill >= 90) return 'Expert';
+  if (skill >= 80) return 'Advanced';
+  if (skill >= 70) return 'Proficient';
+  if (skill >= 60) return 'Competent';
+  if (skill >= 50) return 'Developing';
+  if (skill >= 40) return 'Beginner';
+  return 'Novice';
+}
+
+function pctToPos(pct) {
+  return Math.min(100, Math.max(0, ((pct - 1) / (90 - 1)) * 100));
+}
+
+function update5KPercentileUI(bestSec) {
+  const pct = estimatePercentile(bestSec, PCT_BENCHMARKS_5K);
+  const skill = pctToSkill(pct);
+
+  // Goal card badge
+  const badge = document.getElementById('pct-current-badge');
+  if (badge) badge.textContent = `~${pct}${ordSuffix(pct)} pct`;
+
+  // Goal card scale
+  const marker = document.getElementById('pct-marker-current');
+  if (marker) marker.style.left = pctToPos(pct) + '%';
+  const scaleFill = document.getElementById('pct-scale-fill');
+  if (scaleFill) {
+    const goalPos = pctToPos(10), currPos = pctToPos(pct);
+    scaleFill.style.left = Math.min(goalPos, currPos) + '%';
+    scaleFill.style.width = Math.abs(currPos - goalPos) + '%';
+  }
+
+  // 5K table your-row
+  const yourPct = document.getElementById('pct-your-pct');
+  const yourTime = document.getElementById('pct-your-time');
+  const yourPace = document.getElementById('pct-your-pace');
+  if (yourPct) yourPct.textContent = `~${pct}${ordSuffix(pct)}`;
+  if (yourTime) yourTime.textContent = fmtTime(bestSec);
+  if (yourPace) yourPace.textContent = calcPace(bestSec, 5);
+
+  // Summary label on table header
+  const summary = document.getElementById('pct5k-summary');
+  if (summary) summary.textContent = `~${pct}${ordSuffix(pct)} · Goal ~10th`;
+
+  // Skill level display
+  const skillNum = document.getElementById('skill-level-num');
+  const skillLbl = document.getElementById('skill-level-label');
+  const skillBar = document.getElementById('skill-bar-fill');
+  const skillNote = document.getElementById('skill-pct-note');
+  if (skillNum) skillNum.textContent = skill;
+  if (skillLbl) skillLbl.textContent = skillLabel(skill);
+  if (skillBar) skillBar.style.width = skill + '%';
+  if (skillNote) skillNote.textContent = `~${pct}${ordSuffix(pct)} percentile → Skill ${skill}`;
+}
+
+function update10KPercentileUI(bestSec) {
+  if (!bestSec) return;
+  const pct = estimatePercentile(bestSec, PCT_BENCHMARKS_10K);
+
+  const badge = document.getElementById('pct10k-current-badge');
+  if (badge) badge.textContent = `~${pct}${ordSuffix(pct)} pct`;
+
+  const marker = document.getElementById('pct10k-marker-current');
+  if (marker) { marker.style.left = pctToPos(pct) + '%'; marker.style.display = 'block'; }
+
+  const scaleFill = document.getElementById('pct10k-scale-fill');
+  if (scaleFill) {
+    const goalPos = pctToPos(10), currPos = pctToPos(pct);
+    scaleFill.style.left = Math.min(goalPos, currPos) + '%';
+    scaleFill.style.width = Math.abs(currPos - goalPos) + '%';
+  }
+
+  const yourRow = document.getElementById('pct10k-your-row');
+  const yourPct = document.getElementById('pct10k-your-pct');
+  const yourTime = document.getElementById('pct10k-your-time');
+  const yourPace = document.getElementById('pct10k-your-pace');
+  if (yourRow) yourRow.style.display = '';
+  if (yourPct) yourPct.textContent = `~${pct}${ordSuffix(pct)}`;
+  if (yourTime) yourTime.textContent = fmtTime(bestSec);
+  if (yourPace) yourPace.textContent = calcPace(bestSec, 10);
+
+  const summary = document.getElementById('pct10k-summary');
+  if (summary) summary.textContent = `~${pct}${ordSuffix(pct)} · Goal ~10th`;
+}
+
+function ordSuffix(n) {
+  if (n===1||n===21||n===31||n===41||n===51||n===61||n===71||n===81||n===91) return 'st';
+  if (n===2||n===22||n===32||n===42||n===52||n===62||n===72||n===82||n===92) return 'nd';
+  if (n===3||n===23||n===33||n===43||n===53||n===63||n===73||n===83||n===93) return 'rd';
+  return 'th';
+}
+
+function togglePctTable(which) {
+  const body = document.getElementById(`pct-table-body-${which}`);
+  const caret = document.getElementById(`pct-caret-${which}`);
+  if (body) body.classList.toggle('open');
+  if (caret) caret.classList.toggle('open');
+}
+
+// ── Storage ───────────────────────────────────────────────────────────────
+function loadData() {
+  try { return JSON.parse(localStorage.getItem('running_log') || '{}'); } catch { return {}; }
+}
+function saveData(data) {
+  localStorage.setItem('running_log', JSON.stringify(data));
+}
+
+// ── Seed initial entry ────────────────────────────────────────────────────
+function seedInitial() {
+  const data = loadData();
+  if (!data['5K']) {
+    data['5K'] = [{
+      id: Date.now(),
+      month: 'Apr 2026',
+      timeStr: '29:58',
+      timeSec: toSec('29:58'),
+      notes: 'First tracked run'
+    }];
+    saveData(data);
+  }
+  return data;
+}
+
+// ── Progress bars ─────────────────────────────────────────────────────────
+function updateGoals(data) {
+  for (const [dist, cfg] of Object.entries(GOALS)) {
+    const els = GOAL_ELEMENTS[dist];
+    const runs = data[dist] || [];
+    let bestSec = null;
+    for (const r of runs) {
+      if (!bestSec || r.timeSec < bestSec) bestSec = r.timeSec;
+    }
+
+    // Current display
+    const currEl = document.getElementById(els.curr);
+    if (currEl) currEl.textContent = bestSec ? fmtTime(bestSec) : '—';
+
+    // Update percentile display
+    if (dist === '5K') update5KPercentileUI(bestSec || toSec('29:58'));
+    if (dist === '10K' && bestSec) update10KPercentileUI(bestSec);
+
+    // Progress: from start baseline toward goal (lower is better)
+    const bar = document.getElementById(els.bar);
+    const lbl = document.getElementById(els.lbl);
+    const baseline = cfg.start;
+    const goal = cfg.goal;
+    const current = bestSec || baseline;
+    // % of gap closed
+    let pct = baseline === goal ? 100 : Math.round(((baseline - current) / (baseline - goal)) * 100);
+    pct = Math.max(0, Math.min(100, pct));
+    if (bar) bar.style.width = pct + '%';
+    if (lbl) lbl.textContent = pct + '% of gap closed';
+  }
+}
+
+// ── Render ────────────────────────────────────────────────────────────────
+function render() {
+  const data = loadData();
+  updateGoals(data);
+
+  const container = document.getElementById('log-container');
+  container.innerHTML = '';
+
+  DISTANCES.forEach(dist => {
+    const runs = (data[dist] || []).slice().sort((a,b) => {
+      // Sort by date desc
+      return b.id - a.id;
+    });
+    // Find best
+    const bestSec = runs.length ? Math.min(...runs.map(r=>r.timeSec)) : null;
+
+    const section = document.createElement('div');
+    section.className = 'log-section';
+
+    const header = document.createElement('div');
+    header.className = 'distance-header';
+    const caret = `<span class="dist-caret open" id="caret-${dist}">▲</span>`;
+    header.innerHTML = `
+      <span class="dist-label">${DISTANCE_LABELS[dist]}</span>
+      <span class="dist-best">${bestSec ? 'Best: ' + fmtTime(bestSec) : 'No entries'}</span>
+      ${caret}
+    `;
+    header.onclick = () => {
+      const body = document.getElementById('body-'+dist);
+      const c = document.getElementById('caret-'+dist);
+      body.classList.toggle('collapsed');
+      c.classList.toggle('open');
+    };
+
+    const body = document.createElement('div');
+    body.className = 'log-body';
+    body.id = 'body-' + dist;
+
+    // Table
+    const table = document.createElement('table');
+    table.innerHTML = `<thead><tr>
+      <th>Month</th>
+      <th>Time</th>
+      <th>Pace</th>
+      <th>Notes</th>
+      <th></th>
+    </tr></thead>`;
+
+    const tbody = document.createElement('tbody');
+
+    // Existing rows
+    runs.forEach(run => {
+      const isGoal5k = dist==='5K' && run.timeSec <= toSec('23:00');
+      const isGoal10k = dist==='10K' && run.timeSec <= toSec('50:00');
+      const isPB = run.timeSec === bestSec;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="td-month">${run.month}</td>
+        <td class="td-time ${isPB?'is-pb':''}">
+          ${fmtTime(run.timeSec)}
+          ${isPB && runs.length>1 ? '<span class="badge-pb">PB</span>' : ''}
+          ${(isGoal5k||isGoal10k) ? '<span class="badge-goal">Goal ✓</span>' : ''}
+        </td>
+        <td class="td-pace">${calcPace(run.timeSec, DIST_KM[dist])}</td>
+        <td class="td-notes">${run.notes || ''}</td>
+        <td><button class="btn-delete" data-dist="${dist}" data-id="${run.id}">✕</button></td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    // Add entry row
+    const addTr = document.createElement('tr');
+    addTr.className = 'add-row';
+    addTr.innerHTML = `
+      <td><input type="text" id="inp-month-${dist}" placeholder="Apr 2026" style="width:80px"></td>
+      <td><input type="text" id="inp-time-${dist}" placeholder="mm:ss or h:mm:ss" style="width:100px"></td>
+      <td></td>
+      <td><input type="text" id="inp-notes-${dist}" placeholder="Notes…"></td>
+      <td><button class="btn-add" data-dist="${dist}">+ Add</button></td>
+    `;
+    tbody.appendChild(addTr);
+
+    table.appendChild(tbody);
+    body.appendChild(table);
+    section.appendChild(header);
+    section.appendChild(body);
+    container.appendChild(section);
+  });
+
+  // Event listeners
+  document.querySelectorAll('.btn-add').forEach(btn => {
+    btn.onclick = () => addEntry(btn.dataset.dist);
+  });
+  document.querySelectorAll('.btn-delete').forEach(btn => {
+    btn.onclick = () => deleteEntry(btn.dataset.dist, parseInt(btn.dataset.id));
+  });
+}
+
+function addEntry(dist) {
+  const month = document.getElementById('inp-month-'+dist).value.trim();
+  const timeStr = document.getElementById('inp-time-'+dist).value.trim();
+  const notes = document.getElementById('inp-notes-'+dist).value.trim();
+
+  if (!month || !timeStr) { alert('Month and time are required.'); return; }
+  const sec = toSec(timeStr);
+  if (!sec) { alert('Enter time as m:ss, mm:ss, or h:mm:ss'); return; }
+
+  const data = loadData();
+  if (!data[dist]) data[dist] = [];
+  data[dist].push({ id: Date.now(), month, timeStr, timeSec: sec, notes });
+  saveData(data);
+  render();
+}
+
+function deleteEntry(dist, id) {
+  if (!confirm('Delete this entry?')) return;
+  const data = loadData();
+  data[dist] = (data[dist] || []).filter(r => r.id !== id);
+  saveData(data);
+  render();
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────
+seedInitial();
+render();
+</script>
+</body>
+</html>

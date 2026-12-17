@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lifting — Skill Reference</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:         #1a1f18;
+      --bg-panel:   #1f2620;
+      --bg-card:    #242b22;
+      --bg-hover:   #2a3228;
+      --border:     #3a4a36;
+      --border-lt:  #4a5c45;
+      --gold:       #c9a84c;
+      --gold-lt:    #e0c46a;
+      --gold-dim:   #8a6e2f;
+      --text:       #d4cfc4;
+      --text-dim:   #8a8578;
+      --text-muted: #5a5650;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 15px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(180deg, #141a12 0%, var(--bg-panel) 100%);
+      border-bottom: 2px solid var(--gold-dim);
+      padding: 28px 32px 22px;
+      position: relative;
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -5px; left: 32px; right: 32px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+    }
+    .header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .header-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold-lt);
+      letter-spacing: 0.04em;
+    }
+    .header-sub {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+    .header-meta { text-align: right; font-size: 0.78rem; color: var(--text-dim); }
+    .header-meta span { display: block; }
+    .header-meta strong { color: var(--gold); }
+
+    /* ── Main ── */
+    main { max-width: 860px; margin: 0 auto; padding: 28px 20px 60px; }
+
+    /* ── Profile row ── */
+    .profile-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      margin-bottom: 16px;
+    }
+    .profile-field { display: flex; align-items: center; gap: 8px; }
+    .profile-label {
+      font-size: 0.76rem;
+      color: var(--text-dim);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .profile-input {
+      width: 64px;
+      background: #1a1f18;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      color: var(--gold-lt);
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.88rem;
+      padding: 4px 7px;
+      text-align: right;
+      transition: border-color 0.15s;
+    }
+    .profile-input:focus { outline: none; border-color: var(--gold-dim); }
+    .profile-unit { font-size: 0.74rem; color: var(--text-muted); }
+
+    .scale-info {
+      margin-left: auto;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-style: italic;
+      text-align: right;
+      line-height: 1.4;
+    }
+    .scale-info strong { color: var(--text-dim); font-style: normal; }
+
+    /* ── Controls row ── */
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .rep-toggle {
+      display: flex;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .rep-btn {
+      padding: 6px 22px;
+      background: var(--bg-panel);
+      color: var(--text-dim);
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      border: none;
+      border-right: 1px solid var(--border);
+      transition: background 0.15s, color 0.15s;
+      user-select: none;
+    }
+    .rep-btn:last-child { border-right: none; }
+    .rep-btn:hover { background: var(--bg-hover); color: var(--text); }
+    .rep-btn.active { background: var(--gold-dim); color: var(--gold-lt); font-weight: 600; }
+
+    .epley-note { font-size: 0.7rem; color: var(--text-muted); font-style: italic; margin-left: auto; }
+
+    /* ── Summary ── */
+    .summary-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding: 14px 20px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+    }
+    .summary-stat { flex: 1; min-width: 80px; text-align: center; }
+    .summary-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--gold-lt);
+      font-weight: 700;
+    }
+    .summary-label {
+      font-size: 0.67rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* ── Legend ── */
+    .legend-panel {
+      margin-bottom: 18px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .legend-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 16px;
+      cursor: pointer;
+      user-select: none;
+      gap: 12px;
+    }
+    .legend-header:hover { background: var(--bg-hover); }
+    .legend-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .legend-title {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-dim);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    /* compact dot row shown in collapsed state */
+    .legend-dots {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+    .legend-dot { width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0; }
+    .legend-toggle { font-size: 0.68rem; color: var(--text-muted); transition: transform 0.2s; flex-shrink: 0; transform: rotate(180deg); }
+    .legend-toggle.open { transform: rotate(0deg); }
+
+    /* expanded rows */
+    .legend-body { display: none; border-top: 1px solid var(--border); }
+    .legend-body.open { display: block; }
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 16px;
+      border-bottom: 1px solid rgba(58,74,54,0.4);
+      font-size: 0.74rem;
+      line-height: 1.45;
+      position: relative;
+      cursor: default;
+    }
+    .legend-row:last-child { border-bottom: none; }
+    .legend-row:hover { background: var(--bg-hover); }
+    .legend-row-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+    .legend-row-name { font-weight: 600; white-space: nowrap; min-width: 90px; }
+    .legend-row-score { color: var(--text-muted); font-size: 0.68rem; white-space: nowrap; }
+    .legend-row-info {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-left: 4px;
+      cursor: help;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    /* Popup */
+    .legend-popup {
+      display: none;
+      position: absolute;
+      left: 16px;
+      top: calc(100% + 4px);
+      z-index: 100;
+      background: #1a2018;
+      border: 1px solid var(--border-lt);
+      border-radius: 4px;
+      padding: 10px 14px;
+      font-size: 0.74rem;
+      color: var(--text-dim);
+      line-height: 1.5;
+      max-width: 360px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+      pointer-events: none;
+    }
+    .legend-row:hover .legend-popup,
+    .legend-row:focus-within .legend-popup { display: block; }
+    /* flip upward for last few rows */
+    .legend-row.popup-up .legend-popup {
+      top: auto;
+      bottom: calc(100% + 4px);
+    }
+
+    /* ── Card ── */
+    .lift-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 16px 20px 18px;
+      margin-bottom: 12px;
+      transition: border-color 0.15s;
+    }
+    .lift-card:hover { border-color: var(--border-lt); }
+
+    .lift-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .lift-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .lift-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .lift-input-group { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+    .lift-input-row { display: flex; align-items: center; gap: 6px; }
+    .lift-input {
+      width: 72px;
+      background: #1a1f18;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      color: var(--gold-lt);
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.9rem;
+      padding: 4px 7px;
+      text-align: right;
+      transition: border-color 0.15s;
+    }
+    .lift-input:focus { outline: none; border-color: var(--gold-dim); }
+    .lift-input-unit { font-size: 0.74rem; color: var(--text-muted); }
+    .lift-converted { font-size: 0.67rem; color: var(--text-muted); font-style: italic; text-align: right; margin-top: 2px; }
+
+    .lift-tier-badge {
+      font-size: 0.68rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 2px;
+      font-weight: 600;
+      color: #fff;
+      opacity: 0.9;
+      white-space: nowrap;
+    }
+
+    /* ── Bar ── */
+    .bar-track {
+      position: relative;
+      height: 20px;
+      border-radius: 3px;
+      overflow: hidden;
+      background: #141a12;
+      border: 1px solid var(--border);
+      margin-bottom: 5px;
+    }
+    .tier-segment {
+      position: absolute;
+      top: 0; bottom: 0;
+      opacity: 0.38;
+      transition: opacity 0.2s;
+    }
+    .tier-segment.active-tier { opacity: 0.9; }
+    .tier-tick {
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: rgba(0,0,0,0.45);
+    }
+    .bar-marker {
+      position: absolute;
+      top: -1px; bottom: -1px;
+      width: 3px;
+      background: var(--gold-lt);
+      border-radius: 1px;
+      transform: translateX(-50%);
+      box-shadow: 0 0 7px var(--gold);
+      display: none;
+      transition: left 0.3s ease;
+    }
+    .bar-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.61rem;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+    .lift-note { font-size: 0.71rem; color: var(--text-muted); font-style: italic; margin-top: 5px; min-height: 1.1em; }
+
+    /* ── Age note banner ── */
+    .age-banner {
+      font-size: 0.72rem;
+      padding: 8px 14px;
+      background: rgba(90,90,50,0.15);
+      border: 1px solid var(--gold-dim);
+      border-radius: 3px;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+      display: none;
+    }
+    .age-banner.visible { display: block; }
+
+    /* ── Progress Charts ── */
+    .chart-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .chart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 18px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .chart-header:hover { background: var(--bg-hover); }
+    .chart-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+    .chart-toggle { font-size: 0.68rem; color: var(--text-muted); transition: transform 0.2s; }
+    .chart-toggle.open { transform: rotate(180deg); }
+    .chart-body { display: none; padding: 4px 16px 18px; }
+    .chart-body.open { display: block; }
+
+    /* tier legend strip */
+    .chart-tier-strip {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 6px 2px 12px;
+      align-items: center;
+    }
+    .strip-item { display: flex; align-items: center; gap: 4px; font-size: 0.66rem; color: var(--text-muted); }
+    .strip-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+    /* grid of mini charts */
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 640px) { .mini-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 400px) { .mini-grid { grid-template-columns: 1fr; } }
+
+    .mini-chart {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px 10px 8px;
+      position: relative;
+    }
+    .mini-chart-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+      letter-spacing: 0.04em;
+    }
+    .mini-wrap { position: relative; }
+    .mini-svg { width: 100%; display: block; overflow: visible; }
+    .mini-tooltip {
+      position: fixed;
+      background: #1a2018;
+      border: 1px solid var(--border-lt);
+      border-radius: 4px;
+      padding: 7px 11px;
+      font-size: 0.71rem;
+      color: var(--text);
+      pointer-events: none;
+      display: none;
+      z-index: 200;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.6);
+      line-height: 1.6;
+    }
+    .tt-date { color: var(--gold); font-weight: 600; font-size: 0.72rem; }
+    .tt-val  { color: var(--text); }
+    .tt-tier { font-size: 0.66rem; }
+
+    @media (max-width: 560px) {
+      .header-title { font-size: 1.5rem; }
+      .lift-top { flex-direction: column; align-items: flex-start; }
+      .scale-info { margin-left: 0; text-align: left; }
+      .epley-note { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="header-title">Lifting</div>
+      <div class="header-sub">Strength Reference &mdash; Rep Max Tracking</div>
+    </div>
+    <div class="header-meta">
+      <span>Updated: <strong id="lastUpdated">—</strong></span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- Progress Charts -->
+  <div class="chart-panel">
+    <div class="chart-header" onclick="toggleChart()">
+      <span class="chart-title">Strength Progress</span>
+      <span class="chart-toggle open" id="chartToggle">▲</span>
+    </div>
+    <div class="chart-body open" id="chartBody">
+      <div class="chart-tier-strip" id="chartTierStrip"></div>
+      <div class="mini-grid" id="miniGrid"></div>
+    </div>
+  </div>
+  <!-- Single shared tooltip -->
+  <div class="mini-tooltip" id="miniTooltip"></div>
+
+  <!-- Profile -->
+  <div class="profile-row">
+    <div class="profile-field">
+      <span class="profile-label">Body weight</span>
+      <input class="profile-input" id="bwInput" type="number" min="80" max="400" value="192" oninput="onProfileChange()" />
+      <span class="profile-unit">lbs</span>
+    </div>
+    <div class="profile-field">
+      <span class="profile-label">Age</span>
+      <input class="profile-input" id="ageInput" type="number" min="14" max="90" value="35" style="width:50px;" oninput="onProfileChange()" />
+      <span class="profile-unit">yrs</span>
+    </div>
+    <div class="scale-info" id="scaleInfo"></div>
+  </div>
+
+  <!-- Age adjustment banner -->
+  <div class="age-banner" id="ageBanner"></div>
+
+  <!-- Rep toggle -->
+  <div class="controls-row">
+    <div class="rep-toggle">
+      <button class="rep-btn" data-rep="1"  onclick="setRep(1)">1 RM</button>
+      <button class="rep-btn active" data-rep="5"  onclick="setRep(5)">5 RM</button>
+      <button class="rep-btn" data-rep="10" onclick="setRep(10)">10 RM</button>
+    </div>
+    <div class="epley-note" id="epleyNote"></div>
+  </div>
+
+  <!-- Summary -->
+  <div class="summary-bar">
+    <div class="summary-stat">
+      <div class="summary-val" id="sumSet">0 / 5</div>
+      <div class="summary-label">Lifts Logged</div>
+    </div>
+    <div class="summary-stat">
+      <div class="summary-val" id="sumAvg">—</div>
+      <div class="summary-label">Average Tier</div>
+    </div>
+    <div class="summary-stat">
+      <div class="summary-val" id="sumBest">—</div>
+      <div class="summary-label">Highest Tier</div>
+    </div>
+    <div class="summary-stat">
+      <div class="summary-val" id="sumLow">—</div>
+      <div class="summary-label">Lowest Tier</div>
+    </div>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend-panel">
+    <div class="legend-header" onclick="toggleLegend()">
+      <div class="legend-header-left">
+        <span class="legend-title">Strength Classifications</span>
+        <div class="legend-dots" id="legendDots"></div>
+      </div>
+      <span class="legend-toggle open" id="legendToggle">▲</span>
+    </div>
+    <div class="legend-body open" id="legendBody"></div>
+  </div>
+
+  <!-- Cards -->
+  <div id="liftCards"></div>
+
+</main>
+
+<script>
+// ═══════════════════════════════════════════════
+// TIERS  (index 0 = Untrained … 7 = World Class)
+// Subpar is a separate pre-tier classification shown in the legend only
+// ═══════════════════════════════════════════════
+const TIERS = [
+  { label: 'Untrained',    color: '#5a5650', score: '20 – 39', desc: 'Has not trained for strength before. The majority of the population.' },
+  { label: 'Novice',       color: '#4a6a8a', score: '40 – 59', desc: 'Stronger than the average untrained lifter of the same sex and weight. Typically training for a few months or more.' },
+  { label: 'Intermediate', color: '#3a7a5a', score: '60 – 69', desc: 'Has been consistently training, likely for at least a year. The majority of those who go to the gym regularly fall into this category.' },
+  { label: 'Proficient',   color: '#6a7a3a', score: '70 – 79', desc: 'Consistently training with a focus on strength, likely for 2+ years. Stronger than most gym regulars.' },
+  { label: 'Advanced',     color: '#8a6a2a', score: '80 – 89', desc: 'Consistent and structured approach to strength training and dieting for multiple years. Among the strongest in an average commercial gym. Many in this category compete in strength sports.' },
+  { label: 'Exceptional',  color: '#9a5a2a', score: '90 – 94', desc: 'Typically a consistent, structured approach to diet and strength training for the majority of adult life. Competitive at the regional level. For many lifters, near the maximum genetic potential without PEDs.' },
+  { label: 'Elite',        color: '#9a3a3a', score: '95 – 98', desc: 'Competitive at the national level. Typically a lifetime of rigorous, structured training and dieting.' },
+  { label: 'World Class',  color: '#7a3a8a', score: '99 – 100', desc: 'Among the best in the world; compete at the international level. Often gifted individuals who have spent a lifetime of rigorous, structured training and dieting.' },
+];
+
+const SUBPAR = { label: 'Subpar', color: '#3a3835', score: '0 – 19', desc: 'Weaker than the average untrained individual of the same sex and weight.' };
+
+const TIER_SHORT = ['Untrained','Novice','Interm.','Proficient','Advanced','Exceptional','Elite','World Class'];
+
+// ═══════════════════════════════════════════════
+// BASE THRESHOLDS  (calibrated at 192 lbs / age 35)
+// bwRelative: offsets from bodyweight
+// ═══════════════════════════════════════════════
+const LIFTS = [
+  {
+    id: 'squat', name: 'Back Squat',
+    thresholds: {
+      1:  [140,210,280,350,410,470,525,585],
+      5:  [120,180,240,300,350,400,450,505],
+      10: [105,155,210,260,305,350,390,435],
+    }
+  },
+  {
+    id: 'deadlift', name: 'Deadlift',
+    thresholds: {
+      1:  [160,240,325,405,470,540,605,675],
+      5:  [140,210,275,345,405,460,520,580],
+      10: [120,180,240,300,350,400,450,500],
+    }
+  },
+  {
+    id: 'bench', name: 'Bench Press',
+    thresholds: {
+      1:  [105,160,210,265,305,350,395,440],
+      5:  [90,135,180,225,265,300,340,375],
+      10: [80,115,155,195,225,260,290,325],
+    }
+  },
+  {
+    id: 'ohp', name: 'Overhead Press',
+    thresholds: {
+      1:  [70,100,135,170,200,230,255,285],
+      5:  [60,90,115,145,170,195,220,245],
+      10: [50,75,100,125,150,170,190,210],
+    }
+  },
+  {
+    id: 'pullup', name: 'Pull-up',
+    bwRelative: true,
+    thresholds: {
+      1:  [-5,25,50,80,110,135,165,190],
+      5:  [-30,-5,15,40,65,90,115,135],
+      10: [-50,-30,-15,10,30,55,75,90],
+    }
+  },
+];
+
+const REF_BW_LBS  = 192;  // anchor bodyweight for base thresholds
+const REF_AGE     = 35;   // anchor age (no age adjustment at this age)
+
+// ═══════════════════════════════════════════════
+// WILKS  (male polynomial, input in kg)
+// Coefficient = 500 / (a + b*x + c*x² + d*x³ + e*x⁴ + f*x⁵)
+// ═══════════════════════════════════════════════
+const WILKS_M = {
+  a: -216.0475144,
+  b:  16.2606339,
+  c:  -0.002388645,
+  d:  -0.00113732,
+  e:   7.01863e-6,
+  f:  -1.291e-8,
+};
+
+function wilksCoeff(bwKg) {
+  const x = Math.max(40, Math.min(bwKg, 200)); // clamp to valid range
+  const denom = WILKS_M.a
+    + WILKS_M.b * x
+    + WILKS_M.c * x**2
+    + WILKS_M.d * x**3
+    + WILKS_M.e * x**4
+    + WILKS_M.f * x**5;
+  return 500 / denom;
+}
+
+// ═══════════════════════════════════════════════
+// AGE ADJUSTMENT
+// Foster (14–23): multiply thresholds by 1/foster  → easier standard
+// Peak (24–39):   factor = 1.0
+// McCulloch (40+): multiply thresholds by 1/mcculloch → easier standard
+//
+// Logic: if you're older/younger your thresholds are scaled DOWN so the
+// bar you need to clear is appropriately adjusted for your age.
+// ═══════════════════════════════════════════════
+
+// Foster coefficients (ages 14–23); age 23+ = 1.0
+const FOSTER = { 14:1.23, 15:1.18, 16:1.13, 17:1.08, 18:1.06, 19:1.04, 20:1.03, 21:1.02, 22:1.01, 23:1.00 };
+
+// McCulloch coefficients (ages 40–90)
+const MCCULLOCH = {
+  40:1.000, 41:1.010, 42:1.020, 43:1.031, 44:1.043, 45:1.055,
+  46:1.068, 47:1.082, 48:1.097, 49:1.113, 50:1.130, 51:1.147,
+  52:1.165, 53:1.184, 54:1.204, 55:1.225, 56:1.246, 57:1.268,
+  58:1.290, 59:1.313, 60:1.337, 61:1.362, 62:1.388, 63:1.415,
+  64:1.443, 65:1.472, 66:1.511, 67:1.543, 68:1.576, 69:1.610,
+  70:1.645, 71:1.681, 72:1.718, 73:1.756, 74:1.795, 75:1.835,
+  76:1.876, 77:1.918, 78:1.961, 79:2.005, 80:2.050, 81:2.096,
+  82:2.143, 83:2.190, 84:2.238, 85:2.287, 86:2.337, 87:2.388,
+  88:2.440, 89:2.494, 90:2.549,
+};
+
+function ageCoeff(age) {
+  const a = Math.round(age);
+  if (a <= 13)  return FOSTER[14];
+  if (a <= 23)  return FOSTER[a] || 1.0;
+  if (a <= 39)  return 1.0;
+  if (a >= 90)  return MCCULLOCH[90];
+  return MCCULLOCH[a] || 1.0;
+}
+
+// ═══════════════════════════════════════════════
+// SCALING
+// Scale = (wilks_ref / wilks_user) × (1 / age_factor)
+// wilks_ref: coefficient at 192 lbs
+// wilks_user: coefficient at current BW
+// age_factor: >1 for youth/masters → reduces thresholds
+//
+// For absolute lifts:  scaledThreshold = baseThreshold × bwScale × ageScale
+// For bwRelative lifts: only ageScale applies (BW offset thresholds already
+//   are weight-independent; we still apply age scaling)
+// ═══════════════════════════════════════════════
+const REF_BW_KG   = REF_BW_LBS * 0.453592;
+const REF_WILKS   = wilksCoeff(REF_BW_KG);
+
+function getScaleFactors(bwLbs, age) {
+  const bwKg     = bwLbs * 0.453592;
+  const userWilks = wilksCoeff(bwKg);
+  // BW scale: heavier lifters need more absolute weight
+  // Wilks normalises strength per BW, so to get absolute threshold:
+  // threshold_at_BW = threshold_ref * (wilks_ref / wilks_user)
+  const bwScale  = REF_WILKS / userWilks;
+  // Age scale: divide thresholds by age coefficient
+  // e.g. at 45, age coeff = 1.055 → thresholds × (1/1.055) → easier
+  const af       = ageCoeff(age);
+  const ageScale = 1 / af;
+  return { bwScale, ageScale, ageCoeff: af };
+}
+
+// ═══════════════════════════════════════════════
+// THRESHOLD COMPUTATION
+// ═══════════════════════════════════════════════
+function scaledThresholds(lift, rep, bwLbs, age) {
+  const base = lift.thresholds[rep];
+  const { bwScale, ageScale } = getScaleFactors(bwLbs, age);
+
+  if (lift.bwRelative) {
+    // Offsets: scale by age only (BW already captured by offset mechanism)
+    return base.map(v => Math.round(v * ageScale));
+  } else {
+    return base.map(v => Math.round(v * bwScale * ageScale));
+  }
+}
+
+// ═══════════════════════════════════════════════
+// EPLEY
+// ═══════════════════════════════════════════════
+function epley(value, fromReps, toReps) {
+  if (fromReps === toReps) return value;
+  const orm = value * (1 + fromReps / 30);
+  return orm / (1 + toReps / 30);
+}
+
+// ═══════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════
+function getTierIdx(value, thresholds) {
+  for (let i = thresholds.length - 1; i >= 0; i--) {
+    if (value >= thresholds[i]) return i;
+  }
+  return -1;
+}
+function barRange(thresholds) {
+  const mn = Math.min(...thresholds), mx = Math.max(...thresholds);
+  const pad = (mx - mn) * 0.08;
+  return { min: Math.max(0, mn - pad), max: mx + pad };
+}
+function fmtOffset(v) { return (v >= 0 ? '+' : '') + Math.round(v); }
+function lbsToKg(lbs) { return (lbs * 0.453592).toFixed(1); }
+
+// ═══════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════
+const STORE_KEY = 'lifting_v3';
+let state = (() => { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch { return {}; } })();
+let activeRep = state.__rep || 5;
+
+function save() { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+
+function getBW()  { return parseFloat(document.getElementById('bwInput').value)  || REF_BW_LBS; }
+function getAge() { return parseFloat(document.getElementById('ageInput').value) || REF_AGE; }
+
+// ═══════════════════════════════════════════════
+// BUILD LEGEND
+// ═══════════════════════════════════════════════
+function buildLegend() {
+  // Compact dot row (always visible in header)
+  const dotsEl = document.getElementById('legendDots');
+  dotsEl.innerHTML = [SUBPAR, ...TIERS].map(t =>
+    `<div class="legend-dot" style="background:${t.color}" title="${t.label}"></div>`
+  ).join('');
+
+  // Expanded rows — World Class down to Subpar
+  const bodyEl = document.getElementById('legendBody');
+  const allClassifications = [SUBPAR, ...TIERS].reverse();
+  const total = allClassifications.length;
+  bodyEl.innerHTML = allClassifications.map((t, i) => {
+    // Last 3 rows: flip popup upward so it doesn't clip off screen
+    const popupUp = i >= total - 3 ? 'popup-up' : '';
+    const nameColor = t.color === '#3a3835' ? 'var(--text-dim)' : t.color;
+    return `<div class="legend-row ${popupUp}">
+      <div class="legend-row-dot" style="background:${t.color}"></div>
+      <div class="legend-row-name" style="color:${nameColor}">${t.label}</div>
+      <div class="legend-row-score">Score ${t.score}</div>
+      <span class="legend-row-info" title="${t.desc}">ⓘ</span>
+      <div class="legend-popup">${t.desc}</div>
+    </div>`;
+  }).join('');
+}
+
+function toggleLegend() {
+  const body   = document.getElementById('legendBody');
+  const toggle = document.getElementById('legendToggle');
+  const open   = body.classList.toggle('open');
+  toggle.classList.toggle('open', open);
+}
+
+// ═══════════════════════════════════════════════
+// BUILD CARDS
+// ═══════════════════════════════════════════════
+function buildCards() {
+  const container = document.getElementById('liftCards');
+  container.innerHTML = '';
+  LIFTS.forEach(lift => {
+    const bwRel = lift.bwRelative || false;
+    const card  = document.createElement('div');
+    card.className = 'lift-card';
+    card.id = `card-${lift.id}`;
+    card.innerHTML = `
+      <div class="lift-top">
+        <div class="lift-name">${lift.name}${bwRel ? ' <span style="font-size:0.7rem;color:var(--text-muted);font-weight:400;">(BW±)</span>' : ''}</div>
+        <div class="lift-right">
+          <div class="lift-input-group">
+            <div class="lift-input-row">
+              <input class="lift-input" id="inp-${lift.id}" type="number"
+                placeholder="${bwRel ? 'offset' : 'lbs'}"
+                oninput="onInput('${lift.id}')" />
+              <span class="lift-input-unit">lbs</span>
+            </div>
+            <div class="lift-converted" id="conv-${lift.id}"></div>
+          </div>
+          <div class="lift-tier-badge" id="badge-${lift.id}" style="display:none;background:#333;"></div>
+        </div>
+      </div>
+      <div class="bar-track" id="track-${lift.id}"></div>
+      <div class="bar-labels" id="barlabels-${lift.id}"></div>
+      <div class="lift-note" id="note-${lift.id}"></div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+// ═══════════════════════════════════════════════
+// RENDER BAR
+// ═══════════════════════════════════════════════
+function renderBar(lift, rep, bwLbs, age) {
+  const T = scaledThresholds(lift, rep, bwLbs, age);
+  const { min, max } = barRange(T);
+  const range = max - min;
+  const track = document.getElementById(`track-${lift.id}`);
+
+  const segs = TIERS.map((tier, i) => {
+    const s = T[i], e = i < 7 ? T[i+1] : max;
+    const l = ((s - min) / range * 100).toFixed(2);
+    const w = ((e - s)   / range * 100).toFixed(2);
+    return `<div class="tier-segment" id="seg-${lift.id}-${i}"
+      style="left:${l}%;width:${w}%;background:${tier.color};"
+      title="${tier.label}: ${s}${lift.bwRelative ? ' lbs offset' : ' lbs'}"></div>`;
+  }).join('');
+
+  const ticks = T.map(t => {
+    const l = ((t - min) / range * 100).toFixed(2);
+    return `<div class="tier-tick" style="left:${l}%"></div>`;
+  }).join('');
+
+  track.innerHTML = segs + ticks + `<div class="bar-marker" id="marker-${lift.id}"></div>`;
+
+  const fmt = v => lift.bwRelative ? fmtOffset(v) + ' lbs' : v + ' lbs';
+  document.getElementById(`barlabels-${lift.id}`).innerHTML =
+    `<span>${fmt(T[0])}</span>
+     <span style="font-size:0.6rem;color:var(--text-muted);">← scaled to ${Math.round(bwLbs)} lbs / age ${Math.round(age)} →</span>
+     <span>${fmt(T[7])}</span>`;
+}
+
+// ═══════════════════════════════════════════════
+// UPDATE DISPLAY
+// ═══════════════════════════════════════════════
+function updateDisplay(lift, rep, bwLbs, age) {
+  const bwRel = lift.bwRelative || false;
+  const raw   = state[lift.id];
+
+  const badge  = document.getElementById(`badge-${lift.id}`);
+  const marker = document.getElementById(`marker-${lift.id}`);
+  const note   = document.getElementById(`note-${lift.id}`);
+  const conv   = document.getElementById(`conv-${lift.id}`);
+
+  TIERS.forEach((_, i) => {
+    const seg = document.getElementById(`seg-${lift.id}-${i}`);
+    if (seg) seg.classList.remove('active-tier');
+  });
+
+  if (raw === undefined || raw === null || isNaN(raw)) {
+    badge.style.display  = 'none';
+    if (marker) marker.style.display = 'none';
+    note.textContent = bwRel
+      ? 'Enter lbs offset (negative = assisted band, positive = weighted belt).'
+      : 'Enter your rep max above.';
+    conv.textContent = '';
+    return;
+  }
+
+  const T      = scaledThresholds(lift, rep, bwLbs, age);
+  const absVal = bwRel ? (bwLbs + raw) : raw;
+
+  // For tier comparison, bwRelative compares offset vs offset thresholds
+  const cmpVal = bwRel ? raw : raw;
+  const cmpT   = T;
+  const ti     = getTierIdx(cmpVal, cmpT);
+
+  badge.textContent      = ti >= 0 ? TIERS[ti].label : 'Below Untrained';
+  badge.style.background = ti >= 0 ? TIERS[ti].color : '#333';
+  badge.style.display    = 'inline-block';
+
+  if (ti >= 0) {
+    const seg = document.getElementById(`seg-${lift.id}-${ti}`);
+    if (seg) seg.classList.add('active-tier');
+  }
+
+  // Marker — use raw offset for bwRelative
+  const markerVal = bwRel ? raw : raw;
+  const { min, max } = barRange(T);
+  const pct = ((Math.max(min, Math.min(max, markerVal)) - min) / (max - min) * 100);
+  if (marker) { marker.style.left = pct + '%'; marker.style.display = 'block'; }
+
+  // Epley conversions
+  const compareVal = bwRel ? raw : raw;
+  const others = [1, 5, 10].filter(r => r !== rep);
+  const convParts = others.map(r => {
+    const est = epley(compareVal, rep, r);
+    return bwRel
+      ? `${r}RM ≈ ${fmtOffset(est)} lbs offset (abs ${Math.round(bwLbs + est)})`
+      : `${r}RM ≈ ${Math.round(est)} lbs`;
+  });
+  conv.textContent = convParts.join('  ·  ');
+
+  // Note
+  note.textContent = bwRel
+    ? `Absolute pull: ${Math.round(absVal)} lbs  (BW ${Math.round(bwLbs)} ${raw >= 0 ? '+' : ''}${raw})`
+    : '';
+}
+
+// ═══════════════════════════════════════════════
+// SCALE INFO PANEL
+// ═══════════════════════════════════════════════
+function updateScaleInfo(bwLbs, age) {
+  const { bwScale, ageScale, ageCoeff: ac } = getScaleFactors(bwLbs, age);
+  const combined = bwScale * ageScale;
+  const pct = ((combined - 1) * 100).toFixed(1);
+  const dir = combined >= 1 ? '+' : '';
+
+  let ageDesc = '';
+  if (age < 24)      ageDesc = `Foster ×${(1/ageScale).toFixed(3)} (under 23)`;
+  else if (age < 40) ageDesc = 'Peak years — no age adjustment';
+  else               ageDesc = `McCulloch ×${ac.toFixed(3)} (masters)`;
+
+  document.getElementById('scaleInfo').innerHTML =
+    `<strong>Threshold scale: ${dir}${pct}%</strong> vs 192 lb anchor &nbsp;|&nbsp; ${ageDesc}`;
+
+  // Age banner
+  const banner = document.getElementById('ageBanner');
+  if (age < 24) {
+    banner.textContent = `Age adjustment active (Foster): thresholds reduced by ${((1 - ageScale)*100).toFixed(1)}% to reflect youth strength curve.`;
+    banner.classList.add('visible');
+  } else if (age >= 40) {
+    banner.textContent = `Age adjustment active (McCulloch): thresholds reduced by ${((1 - ageScale)*100).toFixed(1)}% to reflect masters-appropriate standards.`;
+    banner.classList.add('visible');
+  } else {
+    banner.classList.remove('visible');
+  }
+}
+
+// ═══════════════════════════════════════════════
+// SUMMARY
+// ═══════════════════════════════════════════════
+function updateSummary(bwLbs, age) {
+  let logged = 0, indices = [];
+  LIFTS.forEach(lift => {
+    const raw = state[lift.id];
+    if (raw === undefined || isNaN(raw)) return;
+    const T  = scaledThresholds(lift, activeRep, bwLbs, age);
+    const ti = getTierIdx(raw, T);
+    logged++;
+    indices.push(ti);
+  });
+  document.getElementById('sumSet').textContent = `${logged} / ${LIFTS.length}`;
+  if (!indices.length) {
+    ['sumAvg','sumBest','sumLow'].forEach(id => document.getElementById(id).textContent = '—');
+    return;
+  }
+  const avg  = indices.reduce((a,b)=>a+b,0) / indices.length;
+  document.getElementById('sumAvg').textContent  = TIER_SHORT[Math.round(avg)]       || '—';
+  document.getElementById('sumBest').textContent = TIER_SHORT[Math.max(...indices)]  || '—';
+  document.getElementById('sumLow').textContent  = TIER_SHORT[Math.min(...indices)]  || '—';
+}
+
+// ═══════════════════════════════════════════════
+// FULL REFRESH
+// ═══════════════════════════════════════════════
+function refreshAll() {
+  const bwLbs = getBW();
+  const age   = getAge();
+  updateScaleInfo(bwLbs, age);
+  LIFTS.forEach(lift => {
+    const inp = document.getElementById(`inp-${lift.id}`);
+    if (inp && state[lift.id] !== undefined) inp.value = state[lift.id];
+    renderBar(lift, activeRep, bwLbs, age);
+    updateDisplay(lift, activeRep, bwLbs, age);
+  });
+  updateSummary(bwLbs, age);
+  document.getElementById('epleyNote').textContent =
+    LIFTS.some(l => state[l.id] !== undefined) ? 'Conversions via Epley formula' : '';
+}
+
+// ═══════════════════════════════════════════════
+// EVENTS
+// ═══════════════════════════════════════════════
+function setRep(rep) {
+  activeRep = rep;
+  state.__rep = rep;
+  save();
+  document.querySelectorAll('.rep-btn').forEach(b =>
+    b.classList.toggle('active', parseInt(b.dataset.rep) === rep)
+  );
+  refreshAll();
+}
+
+function onProfileChange() {
+  const bwLbs = getBW();
+  const age   = getAge();
+  state.__bw  = bwLbs;
+  state.__age = age;
+  save();
+  refreshAll();
+}
+
+function onInput(id) {
+  const inp = document.getElementById(`inp-${id}`);
+  const val = parseFloat(inp.value);
+  if (!isNaN(val)) { state[id] = val; state.__updated = Date.now(); }
+  else { delete state[id]; }
+  save();
+  const lift = LIFTS.find(l => l.id === id);
+  if (lift) updateDisplay(lift, activeRep, getBW(), getAge());
+  updateSummary(getBW(), getAge());
+  document.getElementById('epleyNote').textContent =
+    LIFTS.some(l => state[l.id] !== undefined) ? 'Conversions via Epley formula' : '';
+  if (state.__updated) {
+    document.getElementById('lastUpdated').textContent =
+      new Date(state.__updated).toLocaleDateString('en-CA', {year:'numeric',month:'short',day:'numeric'});
+  }
+}
+
+
+// ═══════════════════════════════════════════════
+// PROGRESS CHARTS — per-lift mini graphs
+// ═══════════════════════════════════════════════
+
+const HISTORY = [
+  { date: "'12", ts: 2012.6, bw: 180, squat: 275, bench: 205, deadlift: 295, ohp: null,  pullupReps: null },
+  { date: "'15", ts: 2015.4, bw: 185, squat: 275, bench: 225, deadlift: 315, ohp: null,  pullupReps: null },
+  { date: "'17", ts: 2017.7, bw: 170, squat: 365, bench: 245, deadlift: 405, ohp: 125,   pullupReps: null },
+  { date: "'19", ts: 2019.0, bw: 185, squat: 385, bench: 275, deadlift: 444, ohp: 135,   pullupReps: null },
+  { date: "'26", ts: 2026.3, bw: 190, squat: 225, bench: 185, deadlift: 285, ohp: 85,    pullupReps: 7   },
+];
+
+// For pull-up: convert N bodyweight reps → 5RM offset
+function pullup5rmOffset(reps, bwLbs) {
+  const orm  = bwLbs * (1 + reps / 30);
+  const fiveRM = orm / (1 + 5 / 30);
+  return Math.round(fiveRM - bwLbs);
+}
+
+// Resolve pullup offset from reps where applicable
+function resolveHistory() {
+  return HISTORY.map(pt => {
+    const r = { ...pt };
+    r.pullup = (pt.pullupReps !== null && pt.pullupReps !== undefined)
+      ? pullup5rmOffset(pt.pullupReps, pt.bw)
+      : null;
+    return r;
+  });
+}
+
+// Tier for a historical point (always uses 5RM thresholds, age-neutral peak)
+function historicalTier(liftId, value5rm, bwLbs) {
+  const lift = LIFTS.find(l => l.id === liftId);
+  if (!lift || value5rm === null || value5rm === undefined) return -1;
+  const T = scaledThresholds(lift, 5, bwLbs, 35);
+  const cmpVal = lift.bwRelative ? value5rm : value5rm; // offsets already stored as offset
+  return getTierIdx(cmpVal, T);
+}
+
+function buildChartTierStrip() {
+  const el = document.getElementById('chartTierStrip');
+  const items = [{ label: 'Subpar', color: '#3a3835' }, ...TIERS];
+  el.innerHTML = items.map(t =>
+    `<div class="strip-item">
+      <div class="strip-dot" style="background:${t.color}"></div>
+      ${t.label}
+    </div>`
+  ).join('');
+}
+
+function toggleChart() {
+  const body   = document.getElementById('chartBody');
+  const toggle = document.getElementById('chartToggle');
+  const open   = body.classList.toggle('open');
+  toggle.classList.toggle('open', open);
+  if (open) drawAllMiniCharts();
+}
+
+function drawAllMiniCharts() {
+  const history = resolveHistory();
+  const liftDefs = [
+    { id: 'squat',    label: 'Back Squat'       },
+    { id: 'bench',    label: 'Bench Press'       },
+    { id: 'deadlift', label: 'Deadlift'          },
+    { id: 'ohp',      label: 'Overhead Press'    },
+    { id: 'pullup',   label: 'Pull-up (5RM est)' },
+  ];
+
+  const grid    = document.getElementById('miniGrid');
+  const tooltip = document.getElementById('miniTooltip');
+  grid.innerHTML = '';
+
+  // Goal timestamps
+  const GOALS = [
+    { ts: 2026.58, label: '30 Jul', tierIdx: 2 },  // Intermediate
+    { ts: 2026.75, label: '30 Sep', tierIdx: 3 },  // Proficient
+    { ts: 2026.99, label: '31 Dec', tierIdx: 4 },  // Advanced
+  ];
+
+  // X domain — extend to end of 2026 to show goal markers
+  const tsMin  = Math.min(...history.map(p => p.ts));
+  const tsMax  = 2027.05; // slight right padding past Dec 31
+
+  liftDefs.forEach(({ id, label }) => {
+    const lift = LIFTS.find(l => l.id === id);
+
+    // Historical data points
+    const pts = history.map(pt => {
+      const raw = pt[id];
+      if (raw === null || raw === undefined) return null;
+      const absVal = lift.bwRelative ? pt.bw + raw : raw;
+      const ti = historicalTier(id, raw, pt.bw);
+      return { ts: pt.ts, date: pt.date, bw: pt.bw, raw, absVal, yVal: raw, ti };
+    }).filter(Boolean);
+
+    if (!pts.length) return;
+
+    // Goal threshold values (scaled to current BW 190, age 35)
+    const T5 = scaledThresholds(lift, 5, 190, 35);
+    const goalVals = GOALS.map(g => ({
+      ...g,
+      threshold: T5[g.tierIdx],      // absolute lbs or offset
+      tierColor: TIERS[g.tierIdx].color,
+      tierLabel: TIERS[g.tierIdx].label,
+    }));
+
+    // Dimensions
+    const W = 220, H = 130;
+    const PAD = { top: 12, right: 20, bottom: 26, left: 38 };
+    const iW = W - PAD.left - PAD.right;
+    const iH = H - PAD.top  - PAD.bottom;
+
+    const tsRange = tsMax - tsMin || 1;
+    const xP = ts => PAD.left + ((ts - tsMin) / tsRange) * iW;
+
+    // Y scale — must accommodate both historical values and goal thresholds
+    const histYVals = pts.map(p => p.yVal);
+    const goalYVals = goalVals.map(g => g.threshold);
+    const allY      = [...histYVals, ...goalYVals];
+    const yMin      = Math.max(lift.bwRelative ? -60 : 0, Math.min(...allY) - 20);
+    const yMax      = Math.max(...allY) + 25;
+    const yRange    = yMax - yMin || 1;
+    const yP = val  => PAD.top + iH - ((val - yMin) / yRange) * iH;
+
+    let svg = `<svg class="mini-svg" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+
+    // Y grid + labels (3 ticks)
+    for (let i = 0; i <= 3; i++) {
+      const v = yMin + (yRange / 3) * i;
+      const y = yP(v);
+      svg += `<line x1="${PAD.left}" y1="${y}" x2="${PAD.left+iW}" y2="${y}"
+        stroke="#3a4a36" stroke-width="1" stroke-dasharray="${i===0?'none':'2,4'}"/>`;
+      svg += `<text x="${PAD.left-4}" y="${y+3.5}" text-anchor="end"
+        fill="#5a5650" font-size="8.5" font-family="Source Serif 4,Georgia,serif">${Math.round(v)}</text>`;
+    }
+
+    // X date labels — historical only
+    pts.forEach(p => {
+      const x = xP(p.ts);
+      svg += `<line x1="${x}" y1="${PAD.top}" x2="${x}" y2="${PAD.top+iH}"
+        stroke="#2e3d2c" stroke-width="1"/>`;
+      svg += `<text x="${x}" y="${H-5}" text-anchor="middle"
+        fill="#4a5650" font-size="7.5" font-family="Source Serif 4,Georgia,serif">${p.date}</text>`;
+    });
+
+    // Today vertical marker
+    const todayX = xP(2026.3);
+    svg += `<line x1="${todayX}" y1="${PAD.top}" x2="${todayX}" y2="${PAD.top+iH}"
+      stroke="#5a6e50" stroke-width="1" stroke-dasharray="1,3" opacity="0.6"/>`;
+
+    // ── Goal lines ──
+    // Draw a dashed horizontal line from today → goal date, then a dot at the goal date
+    goalVals.forEach((g, gi) => {
+      const gx   = xP(g.ts);
+      const gy   = yP(g.threshold).toFixed(1);
+      const col  = g.tierColor;
+
+      // Horizontal dashed line from today to goal date
+      svg += `<line x1="${todayX.toFixed(1)}" y1="${gy}" x2="${gx.toFixed(1)}" y2="${gy}"
+        stroke="${col}" stroke-width="1.2" stroke-dasharray="3,3" opacity="0.7"/>`;
+
+      // Goal dot (diamond shape via rotated rect)
+      svg += `<rect x="${(gx-4.5).toFixed(1)}" y="${(parseFloat(gy)-4.5).toFixed(1)}"
+        width="9" height="9" rx="1"
+        fill="${col}" stroke="#d4cfc4" stroke-width="1"
+        transform="rotate(45,${gx.toFixed(1)},${gy})"
+        class="goal-dot" data-goal="${gi}" data-lift="${id}"/>`;
+
+      // Label: date above/below depending on space
+      const labelY = parseFloat(gy) > PAD.top + 18
+        ? (parseFloat(gy) - 9).toFixed(1)
+        : (parseFloat(gy) + 16).toFixed(1);
+      svg += `<text x="${gx.toFixed(1)}" y="${labelY}" text-anchor="middle"
+        fill="${col}" font-size="7" font-family="Source Serif 4,Georgia,serif"
+        opacity="0.85">${g.label}</text>`;
+    });
+
+    // Axes
+    svg += `<line x1="${PAD.left}" y1="${PAD.top}" x2="${PAD.left}" y2="${PAD.top+iH}" stroke="#4a5c45" stroke-width="1"/>`;
+    svg += `<line x1="${PAD.left}" y1="${PAD.top+iH}" x2="${PAD.left+iW}" y2="${PAD.top+iH}" stroke="#4a5c45" stroke-width="1"/>`;
+
+    // Connecting line (historical)
+    if (pts.length > 1) {
+      const d = pts.map((p,i) => `${i===0?'M':'L'}${xP(p.ts).toFixed(1)},${yP(p.yVal).toFixed(1)}`).join(' ');
+      svg += `<path d="${d}" fill="none" stroke="#4a5c45" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3,2" opacity="0.5"/>`;
+    }
+
+    // Historical dots (drawn last so they sit above grid lines)
+    pts.forEach((p, pi) => {
+      const cx   = xP(p.ts).toFixed(1);
+      const cy   = yP(p.yVal).toFixed(1);
+      const fill = p.ti >= 0 ? TIERS[p.ti].color : '#3a3835';
+      svg += `<circle cx="${cx}" cy="${cy}" r="6" fill="${fill}" stroke="#d4cfc4" stroke-width="1.5"
+        class="mini-dot" data-idx="${pi}" data-lift="${id}"/>`;
+    });
+
+    svg += `</svg>`;
+
+    // Build card
+    const card = document.createElement('div');
+    card.className = 'mini-chart';
+    card.innerHTML = `<div class="mini-chart-title">${label}</div>
+      <div class="mini-wrap" id="wrap-${id}">${svg}</div>`;
+    grid.appendChild(card);
+
+    // ── Hover: historical dots ──
+    const dots = card.querySelectorAll('.mini-dot');
+    dots.forEach((dot, pi) => {
+      const p = pts[pi];
+      const tierLabel = p.ti >= 0 ? TIERS[p.ti].label : 'Subpar';
+      const tierColor = p.ti >= 0 ? TIERS[p.ti].color : '#3a3835';
+      const valStr = lift.bwRelative
+        ? `${p.absVal} lbs abs  (${p.raw >= 0 ? '+' : ''}${p.raw} offset)`
+        : `${p.yVal} lbs`;
+
+      dot.addEventListener('mouseenter', e => {
+        tooltip.innerHTML =
+          `<div class="tt-date">${p.date} &nbsp;<span style="color:var(--text-muted);font-weight:400;">BW ${p.bw} lbs</span></div>
+           <div class="tt-val">${valStr}</div>
+           <div class="tt-tier" style="color:${tierColor}">${tierLabel}</div>`;
+        tooltip.style.display = 'block';
+        positionTooltip(e);
+      });
+      dot.addEventListener('mousemove', positionTooltip);
+      dot.addEventListener('mouseleave', () => { tooltip.style.display = 'none'; });
+    });
+
+    // ── Hover: goal diamonds ──
+    const gDots = card.querySelectorAll('.goal-dot');
+    gDots.forEach(gd => {
+      const gi = parseInt(gd.dataset.goal);
+      const g  = goalVals[gi];
+      const valStr = lift.bwRelative
+        ? `${g.threshold >= 0 ? '+' : ''}${g.threshold} lbs offset`
+        : `${g.threshold} lbs`;
+
+      gd.addEventListener('mouseenter', e => {
+        tooltip.innerHTML =
+          `<div class="tt-date" style="color:${g.tierColor}">${g.tierLabel} goal</div>
+           <div class="tt-val">Target: ${valStr} 5RM</div>
+           <div class="tt-tier" style="color:var(--text-muted);">by ${g.label} 2026</div>`;
+        tooltip.style.display = 'block';
+        positionTooltip(e);
+      });
+      gd.addEventListener('mousemove', positionTooltip);
+      gd.addEventListener('mouseleave', () => { tooltip.style.display = 'none'; });
+    });
+  });
+}
+
+function positionTooltip(e) {
+  const tooltip = document.getElementById('miniTooltip');
+  const tw = tooltip.offsetWidth, th = tooltip.offsetHeight;
+  let tx = e.clientX + 14, ty = e.clientY - 10;
+  if (tx + tw > window.innerWidth  - 10) tx = e.clientX - tw - 14;
+  if (ty + th > window.innerHeight - 10) ty = e.clientY - th - 10;
+  tooltip.style.left = tx + 'px';
+  tooltip.style.top  = ty + 'px';
+}
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Restore profile from state if available
+  if (state.__bw)  document.getElementById('bwInput').value  = state.__bw;
+  if (state.__age) document.getElementById('ageInput').value = state.__age;
+  if (state.__rep) {
+    activeRep = state.__rep;
+    document.querySelectorAll('.rep-btn').forEach(b =>
+      b.classList.toggle('active', parseInt(b.dataset.rep) === activeRep)
+    );
+  }
+  if (state.__updated) {
+    document.getElementById('lastUpdated').textContent =
+      new Date(state.__updated).toLocaleDateString('en-CA', {year:'numeric',month:'short',day:'numeric'});
+  }
+
+  buildLegend();
+  buildCards();
+  buildChartTierStrip();
+  refreshAll();
+  drawAllMiniCharts();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resources</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&display=swap');
+
+    :root {
+      --ink:       #e8e2d9;
+      --ink-light: #8a8070;
+      --parchment: #1a1816;
+      --cream:     #211f1c;
+      --note-bg:   #272320;
+      --rule:      #3a3530;
+      --rule-sub:  #302c28;
+      --gold:      #d4a843;
+      --blue:      #9b7fd4;
+      --red:       #c0392b;
+      --hover-bg:  #2c2824;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Source Serif 4', Georgia, serif;
+      background: var(--parchment);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 2rem;
+    }
+
+    header {
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--rule);
+      padding-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.5rem;
+      letter-spacing: -0.01em;
+      color: #d4a843;
+    }
+
+    .header-right { text-align: right; }
+    .back-link {
+      font-size: 0.8rem;
+      font-style: italic;
+      color: var(--ink-light);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .back-link:hover { color: var(--gold); }
+    .updated { font-size: 0.75rem; font-style: italic; color: var(--ink-light); display: block; margin-top: 0.15rem; }
+
+    .search-wrap { max-width: 700px; margin: 0 auto 1.5rem; }
+
+    .toolbar {
+      max-width: 700px;
+      margin: 0 auto 1rem;
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+    }
+
+    .toolbar-btn {
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.75rem;
+      font-style: italic;
+      color: var(--ink-light);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: color 0.15s;
+    }
+
+    .toolbar-btn:hover { color: var(--gold); }
+
+    input[type="search"] {
+      width: 100%;
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.9rem;
+      padding: 0.5rem 0.85rem;
+      border: 1.5px solid var(--rule);
+      border-radius: 4px;
+      background: var(--cream);
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input[type="search"]:focus { border-color: var(--blue); }
+
+    .library { max-width: 700px; margin: 0 auto; }
+
+    .group { margin-bottom: 2rem; }
+
+    .group-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+      user-select: none;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1.5px solid var(--rule);
+    }
+
+    .group-label {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1rem;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .group-count { font-size: 0.75rem; font-style: italic; color: var(--ink-light); }
+
+    .group-toggle {
+      margin-left: auto;
+      font-size: 0.7rem;
+      color: var(--ink-light);
+      transition: transform 0.2s;
+    }
+
+    .group.collapsed .group-toggle { transform: rotate(-90deg); }
+    .group.collapsed .group-body   { display: none; }
+
+    .group-body { padding-left: 0; }
+
+    .category { margin-bottom: 1.25rem; }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.25rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .category-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #9b7fd4;
+    }
+
+    .category-count { font-size: 0.68rem; color: var(--ink-light); }
+
+    .cat-toggle {
+      margin-left: auto;
+      font-size: 0.6rem;
+      color: var(--ink-light);
+      transition: transform 0.2s;
+    }
+
+    .category.collapsed .cat-toggle { transform: rotate(-90deg); }
+    .category.collapsed .entries    { display: none; }
+
+    .entries {
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--cream);
+    }
+
+    .subcat-row {
+      display: flex;
+      align-items: center;
+      padding: 0.3rem 0.85rem;
+      background: var(--parchment);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .subcat-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+    }
+
+    .entry-wrap { border-bottom: 1px solid var(--rule-sub); }
+    .entry-wrap:last-child { border-bottom: none; }
+
+    .entry {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      padding: 0.45rem 0.85rem;
+      transition: background 0.12s;
+    }
+
+    .entry.indented  { padding-left: 1.5rem; }
+    .entry.has-notes { cursor: pointer; }
+    .entry.has-notes:hover { background: var(--hover-bg); }
+
+    .entry-title {
+      font-size: 0.875rem;
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .expand-hint {
+      font-size: 0.6rem;
+      color: var(--ink-light);
+      margin-left: 0.4rem;
+      transition: transform 0.2s;
+      display: inline-block;
+    }
+
+    .entry-wrap.open .expand-hint { transform: rotate(90deg); }
+
+    .entry-source {
+      font-size: 0.75rem;
+      font-style: italic;
+      color: var(--ink-light);
+      white-space: nowrap;
+    }
+
+    .entry-link {
+      font-size: 0.75rem;
+      color: var(--blue);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.15s;
+    }
+
+    .entry-link:hover { color: var(--gold); text-decoration: underline; }
+
+    .entry-link.placeholder {
+      color: var(--rule);
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .notes-panel {
+      display: none;
+      padding: 0.75rem 1.5rem 0.85rem;
+      background: var(--note-bg);
+      border-top: 1px solid var(--rule);
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: var(--ink);
+    }
+
+    .entry-wrap.open .notes-panel { display: block; }
+
+    .notes-panel a { color: var(--blue); text-decoration: underline; }
+    .notes-panel a:hover { color: var(--gold); }
+    .notes-panel ol, .notes-panel ul { margin: 0.5rem 0 0 1.2rem; }
+    .notes-panel li { margin-bottom: 0.25rem; }
+
+    .notes-panel table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.82rem; }
+    .notes-panel table td { padding: 0.25rem 0.5rem 0.25rem 0; vertical-align: top; border-bottom: 1px solid var(--rule-sub); }
+    .notes-panel table td:first-child { font-weight: 600; white-space: nowrap; padding-right: 1rem; color: var(--ink-light); width: 30%; }
+    .notes-panel .warn { color: var(--red); font-weight: 600; }
+
+    .empty { text-align: center; padding: 3rem; font-style: italic; color: var(--ink-light); font-size: 0.9rem; }
+
+    footer {
+      max-width: 700px;
+      margin: 2rem auto 0;
+      padding-top: 1rem;
+      border-top: 1px solid var(--rule);
+      font-size: 0.75rem;
+      color: var(--ink-light);
+      font-style: italic;
+      text-align: center;
+    }
+
+    @media print {
+      * { color: #000 !important; background: #fff !important; border-color: #ccc !important; box-shadow: none !important; }
+      .toolbar, .search-wrap { display: none !important; }
+      body { padding: 1cm 1.5cm; font-size: 11pt; }
+      h1 { font-size: 18pt; margin-bottom: 0.25cm; }
+      .group.collapsed .group-body { display: block !important; }
+      .group-toggle { display: none; }
+      .group { margin-bottom: 1cm; break-inside: avoid; }
+      .group-header { border-bottom: 1.5pt solid #000; padding-bottom: 3pt; margin-bottom: 6pt; }
+      .group-label { font-size: 13pt; font-weight: bold; }
+      .category-label { font-size: 9pt; letter-spacing: 0.1em; }
+      .category { margin-bottom: 0.4cm; break-inside: avoid; }
+      .entry { padding: 2pt 6pt; border-bottom: 0.5pt solid #ddd !important; }
+      .entry-link.placeholder { display: none; }
+      .entry-link { font-size: 8pt; }
+      .subcat-row { background: #f0f0f0 !important; padding: 2pt 6pt; }
+      .subcat-label { font-size: 8pt; }
+      .entry-wrap .notes-panel { display: block !important; }
+      .expand-hint { display: none; }
+      .notes-panel { padding: 4pt 10pt; background: #f8f8f8 !important; font-size: 9pt; }
+      .notes-panel table td { padding: 2pt 4pt; font-size: 9pt; }
+      footer { display: block !important; border-top: 0.5pt solid #ccc !important; margin-top: 1cm; font-size: 8pt; }
+      @page { margin: 1.5cm; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Resources</h1>
+    <div class="header-right">
+      <a class="back-link" href="index.html">← Back to Index</a>
+      <span class="updated">Last updated: March 15, 2026</span>
+    </div>
+  </header>
+
+  <div class="search-wrap">
+    <input type="search" id="search" placeholder="Search resources…" oninput="applySearch()">
+  </div>
+
+  <div class="toolbar">
+    <button class="toolbar-btn" onclick="expandAll()">Expand all</button>
+    <button class="toolbar-btn" onclick="collapseAll()">Collapse all</button>
+    <button class="toolbar-btn" onclick="expandForPrint()">Expand all for print</button>
+  </div>
+
+  <div class="library" id="library"></div>
+
+  <footer>
+    <p>Part of the <a href="index.html" style="color:inherit;">Family Reference Library</a></p>
+  </footer>
+
+  <script>
+    const data = [
+      {
+        group: "Government",
+        entries: [
+            { title: "Legislation at a Glance",      source: "parl.ca",                     url: "https://www.parl.ca/legisinfo/en/legislation-at-a-glance",                         sub: "Federal Government" },
+          { title: "Canadian Military Journal",    source: "publications.gc.ca",          url: "https://publications.gc.ca/site/eng/9.507240/publication.html#inline0",            sub: "Federal Government" },
+          { title: "NATO DIANA — Job Openings",   source: "diananato.bamboohr.com",      url: "https://diananato.bamboohr.com/careers",                                            sub: "NATO" },
+        ]
+      },
+      {
+        group: "Journals & Articles",
+        entries: [
+            { title: "Substack",               source: "substack.com",            url: "https://substack.com",
+              notes: `<p>Platform for independent writers and newsletters. Supports both free and paid subscriptions.</p>` },
+            { title: "Internet Archive",       source: "archive.org",             url: "https://archive.org",           sub: "Libraries",
+              notes: `<p>A digital library of internet sites, books, music, and media. Useful for accessing archived web pages and out-of-print texts. If an article is paywalled, try pasting the URL into <a href="https://www.removepaywall.com/" target="_blank" rel="noopener noreferrer">Remove Paywall</a> or searching for a cached version here.</p>` },
+            { title: "Remove Paywall",         source: "removepaywall.com",       url: "https://www.removepaywall.com/", sub: "Libraries",
+              notes: `<p>Paste a paywalled article URL to attempt to retrieve a free version. Works by finding cached or archived copies of the page. Try alongside <a href="https://archive.org" target="_blank" rel="noopener noreferrer">Internet Archive</a> for best results.</p>` },
+            { title: "Dolphin Radar",          source: "dolphinradar.com",        url: "https://www.dolphinradar.com/", sub: "Libraries",
+              notes: `<p>Allows you to view Instagram links without being logged in.</p>` },
+            { title: "Twitter Viewer",         source: "twitterviewer.net",       url: "https://twitterviewer.net/",    sub: "Libraries",
+              notes: `<p>View Twitter/X posts and profiles without being logged in.</p>` },
+            { title: "JSTOR",                  source: "jstor.org",               url: "https://www.jstor.org",         sub: "Libraries",
+              notes: `<p>Academic journal archive with millions of peer-reviewed articles, books, and primary sources. Free access to a limited number of articles per month with a free account.</p>` },
+            { title: "Lexundria",              source: "lexundria.com",           url: "https://lexundria.com/",        sub: "Libraries",
+              notes: `<p>A digital library of classical antiquity, with browsable collections of ancient works (Herodotus, Plutarch's Parallel Lives, Suetonius, Josephus, Plato) grouped by category such as histories, philosophy, and biographies.</p>` },
+            { title: "Project Gutenberg",      source: "gutenberg.org",           url: "https://www.gutenberg.org",     sub: "Libraries",
+              notes: `<p>Over 70,000 free eBooks, mostly older works whose copyright has expired. Strong selection of classic literature, history, and science texts.</p>` },
+        ]
+      },
+      {
+        group: "News",
+        entries: [
+            { title: "Media Bias Fact Check",  source: "mediabiasfactcheck.com",  url: "https://mediabiasfactcheck.com",         sub: "Tools",
+              notes: `<p>Use to assess the bias and factual reliability of news sources before citing or sharing.</p>` },
+            { title: "Reuters",                source: "reuters.com",             url: "https://www.reuters.com",                sub: "World News" },
+            { title: "CBC News",               source: "cbc.ca",                  url: "https://www.cbc.ca/news",                sub: "Canadian News" },
+            { title: "The Globe and Mail",     source: "theglobeandmail.com",     url: "https://www.theglobeandmail.com",         sub: "Canadian News" },
+            { title: "Slashdot",               source: "slashdot.org",            url: "https://m.slashdot.org",                 sub: "Tech News" },
+        ]
+      },
+      {
+        group: "Careers",
+        entries: [
+          { title: "KBRS", source: "kbrs.ca", url: "https://www.kbrs.ca/", sub: "Executive Search",
+            notes: `<p>A major Canadian executive search firm with offices in Halifax, Toronto, Moncton and St. John's. The biggest Atlantic Canadian firm, handling public, private and non-profit searches, along with career management services. <strong>This is the one to know first.</strong></p>` },
+          { title: "Gerald Walsh Associates", source: "geraldwalsh.com", url: "https://www.geraldwalsh.com/", sub: "Executive Search",
+            notes: `<p>A Halifax executive search consultancy with a long local track record, especially for mid-to-senior roles.</p>` },
+          { title: "Stiles Executive Search", source: "Halifax, NS", sub: "Executive Search",
+            notes: `<p>A small Halifax boutique founded in 2015 that focuses on retained search for senior roles, run by senior advisors. Boutiques like this are often easier to build a personal relationship with.</p>` },
+        ]
+      },
+      {
+        group: "Business Brokers",
+        entries: [
+          { title: "Sunbelt Business Brokers Nova Scotia", source: "Bedford", sub: "Halifax Area",
+            notes: `<p><strong>(902) 830-2575</strong></p><p>Part of the largest franchise network. Will search thousands of business-for-sale listings to match your ideal industry and location, and lists service businesses in the region, including a long-time transportation and logistics business.</p><p>There's also a separate Sunbelt Atlantic office run by Keith Pond: <strong>1-866-766-1566</strong>.</p>` },
+          { title: "Gateway Business Brokers (Tim Blais)", source: "Middle Sackville", sub: "Halifax Area",
+            notes: `<p><strong>902-441-9589</strong></p><p>Calls itself Atlantic Canada's most awarded practice. Blais is a certified valuation analyst, which helps when checking whether a price is fair.</p>` },
+          { title: "Murphy Business Sales (Mark Pothier)", source: "Halifax", sub: "Halifax Area",
+            notes: `<p><strong>(902) 452-2530</strong> · Strawberry Hill St, Halifax</p><p>Over 30 years in commercial deals, specializing in both main-street and middle-market transactions, including business sales, valuations and exit planning.</p>` },
+          { title: "Transworld Business Advisors of Atlantic Canada", source: "Halifax", sub: "Halifax Area",
+            notes: `<p>Member of the Halifax Chamber. Contact: Todd Fleck.</p><p>Covers all of Nova Scotia, plus New Brunswick, PEI and Newfoundland and Labrador.</p>` },
+          { title: "Muise Mergers & Acquisitions", source: "Halifax", sub: "Halifax Area",
+            notes: `<p>Founded in 1998 by Maurice "Moe" Muise; handles business sales across many sectors. Also does valuations.</p>` },
+          { title: "Adam Delorey (eXp Realty)", source: "Halifax", sub: "Halifax Area",
+            notes: `<p><strong>902-809-8385</strong></p><p>A member of the International Business Brokers Association since 2025.</p>` },
+          { title: "Rob O'Brien (Change Pilot)", source: "Bedford", sub: "Halifax Area",
+            notes: `<p><strong>902-536-3431</strong></p><p>Listed in the IBBA directory.</p>` },
+        ]
+      },
+      {
+        group: "Services",
+        entries: [
+          { title: "Kozak Electric",  source: "kozakelectric.ca",  url: "https://www.kozakelectric.ca/",  sub: "Trades",
+            notes: `<p>Electrician. <strong>647-767-1203</strong></p>` },
+        ]
+      },
+      {
+        group: "Books",
+        entries: [
+          { title: "Network Science",  source: "networksciencebook.com",  url: "https://networksciencebook.com/" },
+        ]
+      },
+      {
+        group: "Podcasts",
+        entries: [
+        ]
+      },
+      {
+        group: "Retail",
+        entries: [
+          { title: "Tindie",          source: "tindie.com",          url: "https://www.tindie.com/",              sub: "Components" },
+          { title: "Folio Society",   source: "foliosociety.com",    url: "https://www.foliosociety.com/ca/",     sub: "Books" },
+          { title: "AbeBooks",        source: "abebooks.com",        url: "https://www.abebooks.com/",            sub: "Books" },
+          { title: "Easton Press",    source: "eastonpress.com",     url: "https://www.eastonpress.com/",         sub: "Books" },
+          { title: "Mejuri — Sara",   source: "mejuri.com",          url: "https://mejuri.com/ca/en/",            sub: "Gifts" },
+        ]
+      },
+      {
+        group: "Projects",
+        entries: [
+          { title: "Hackaday.io",  source: "hackaday.io",  url: "https://hackaday.io" },
+        ]
+      },
+      {
+        group: "References",
+        entries: [
+            { title: "Our World in Data",           source: "ourworldindata.org",          url: "https://ourworldindata.org",                                                        sub: "Data & Statistics" },
+            { title: "Investopedia",                source: "investopedia.com",            url: "https://www.investopedia.com",                                                      sub: "Finance" },
+            { title: "Gray's Anatomy",              source: "bartleby.com",                url: "https://www.bartleby.com/107/",                                                     sub: "Medicine & Biology" },
+            { title: "Symmetric Strength",          source: "symmetricstrength.com",       url: "https://symmetricstrength.com/",                                                    sub: "Medicine & Biology",
+              notes: `<p>Useful tool to measure muscle balance and strength relative to others in your weight class.</p>` },
+            { title: "RunRepeat Percentile Calculator", source: "runrepeat.com",            url: "https://runrepeat.com/how-do-you-masure-up-the-runners-percentile-calculator",      sub: "Medicine & Biology",
+              notes: `<p>Used to determine relative running ability at various distances and speeds relative to peers.</p>` },
+            { title: "HTML Reference",              source: "MDN Web Docs",                url: "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference",                       sub: "Programming — Front End" },
+            { title: "CSS Reference",               source: "MDN Web Docs",                url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference",                        sub: "Programming — Front End" },
+            { title: "JavaScript Reference",        source: "MDN Web Docs",                url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference",                 sub: "Programming — Front End" },
+            { title: "C Reference",                 source: "cppreference.com",            url: "https://en.cppreference.com/w/c",                                                   sub: "Programming — Systems & Low-Level" },
+            { title: "C++ Reference",               source: "cppreference.com",            url: "https://en.cppreference.com/w/cpp",                                                 sub: "Programming — Systems & Low-Level" },
+            { title: "Bash Reference Manual",       source: "GNU Project",                 url: "https://www.gnu.org/software/bash/manual/bash.html",                                sub: "Programming — Systems & Low-Level" },
+            { title: "Linux Man Pages",             source: "man7.org",                    url: "https://man7.org/linux/man-pages/",                                                 sub: "Programming — Systems & Low-Level" },
+            { title: "The Python Standard Library", source: "Python Software Foundation",  url: "https://docs.python.org/3/library/",                                                sub: "Programming — Scripting & General" },
+            { title: "Regular Expressions",         source: "MDN Web Docs",                url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions", sub: "Programming — Scripting & General" },
+            { title: "JSON Specification",          source: "json.org",                    url: "https://www.json.org",                                                              sub: "Programming — Scripting & General" },
+            { title: "Rosetta Code",                source: "rosettacode.org",             url: "https://rosettacode.org",                                                           sub: "Programming — Scripting & General" },
+            { title: "SQL Murder Mystery",          source: "mystery.knightlab.com",       url: "https://mystery.knightlab.com/walkthrough.html",                                    sub: "Programming — Scripting & General" },
+            { title: "Big-O Cheat Sheet",           source: "bigocheatsheet.com",          url: "https://www.bigocheatsheet.com",                                                    sub: "Programming — Algorithms & CS" },
+            { title: "OEIS",                        source: "oeis.org",                    url: "https://oeis.org",                                                                  sub: "Programming — Algorithms & CS" },
+            { title: "Learn Code the Hard Way",     source: "learncodethehardway.com",     url: "https://learncodethehardway.com/client/#/course/2/",                                sub: "Programming — Algorithms & CS" },
+            { title: "Git Reference",               source: "git-scm.com",                 url: "https://git-scm.com/docs",                                                          sub: "Programming — Tools" },
+            { title: "Netlify",                     source: "netlify.com",                 url: "https://app.netlify.com/",                                                          sub: "Programming — Tools" },
+            { title: "Chess Fundamentals — Capablanca", source: "gutenberg.org",           url: "https://www.gutenberg.org/files/33870/33870-h/33870-h.htm",                        sub: "Chess" },
+            { title: "Engineering Toolbox",         source: "engineeringtoolbox.com",      url: "https://www.engineeringtoolbox.com",                                                sub: "Science & Engineering" },
+            { title: "HyperPhysics",                source: "Georgia State University",    url: "http://hyperphysics.phy-astr.gsu.edu",                                              sub: "Science & Engineering" },
+            { title: "Interactive Mathematics",     source: "intmath.com",                 url: "https://www.intmath.com",                                                           sub: "Science & Engineering" },
+        ]
+      }
+    ];
+
+    function renderEntry(e, hasSub) {
+      const hasNotes = !!e.notes;
+      const hint     = hasNotes ? `<span class="expand-hint">▸</span>` : '';
+      const linkHtml = e.url
+        ? `<a class="entry-link" href="${e.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Open →</a>`
+        : `<span class="entry-link placeholder">Open →</span>`;
+      const notesHtml = hasNotes ? `<div class="notes-panel">${e.notes}</div>` : '';
+      const clickAttr = hasNotes ? `onclick="toggleNotes(this)"` : '';
+      return `
+        <div class="entry-wrap">
+          <div class="entry ${hasSub ? 'indented' : ''} ${hasNotes ? 'has-notes' : ''}" ${clickAttr}>
+            <span class="entry-title">${e.title}${hint}</span>
+            <span class="entry-source">${e.source}</span>
+            ${linkHtml}
+          </div>
+          ${notesHtml}
+        </div>`;
+    }
+
+    function render(filter) {
+      const library = document.getElementById('library');
+      library.innerHTML = '';
+      const q = (filter || '').toLowerCase();
+
+      for (const { group, entries } of data) {
+        const matched = entries.filter(e =>
+          !q ||
+          e.title.toLowerCase().includes(q) ||
+          (e.source || '').toLowerCase().includes(q) ||
+          (e.sub || '').toLowerCase().includes(q) ||
+          group.toLowerCase().includes(q)
+        );
+        if (matched.length === 0) continue;
+
+        const subgroups = [];
+        const seen = {};
+        for (const e of matched) {
+          const key = e.sub || '__none__';
+          if (!seen[key]) { seen[key] = []; subgroups.push({ sub: e.sub || null, items: seen[key] }); }
+          seen[key].push(e);
+        }
+
+        let rowsHtml = '';
+        for (const sg of subgroups) {
+          if (sg.sub) rowsHtml += `<div class="subcat-row"><span class="subcat-label">${sg.sub}</span></div>`;
+          rowsHtml += sg.items.map(e => renderEntry(e, !!sg.sub)).join('');
+        }
+
+        const groupEl = document.createElement('div');
+        groupEl.className = 'group';
+        groupEl.innerHTML = `
+          <div class="group-header" onclick="toggleGroup(this)">
+            <span class="group-label">${group}</span>
+            <span class="group-count">${matched.length}</span>
+            <span class="group-toggle">▾</span>
+          </div>
+          <div class="group-body">
+            <div class="entries">${rowsHtml}</div>
+          </div>`;
+        library.appendChild(groupEl);
+      }
+
+      if (library.innerHTML === '') library.innerHTML = '<p class="empty">No resources found.</p>';
+    }
+
+    function expandAll()      { document.querySelectorAll('.group, .category').forEach(el => el.classList.remove('collapsed')); }
+    function collapseAll()    { document.querySelectorAll('.group, .category').forEach(el => el.classList.add('collapsed')); }
+    function expandForPrint() {
+      document.querySelectorAll('.group, .category').forEach(el => el.classList.remove('collapsed'));
+      document.querySelectorAll('.entry-wrap').forEach(el => el.classList.add('open'));
+      document.querySelectorAll('.expand-hint').forEach(el => el.style.transform = 'rotate(90deg)');
+    }
+
+    function applySearch()     { render(document.getElementById('search').value); }
+    function toggleGroup(h)    { h.closest('.group').classList.toggle('collapsed'); }
+    function toggleNotes(el)   { el.closest('.entry-wrap').classList.toggle('open'); }
+
+    render();
+  </script>
+
+</body>
+</html>

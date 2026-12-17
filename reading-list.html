@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<title>Reading List</title>
+<style>
+  :root{
+    --bg:#14171c;
+    --panel:#1b1f26;
+    --panel-hover:#20252d;
+    --border:#2a2f38;
+    --text:#d8dce3;
+    --text-dim:#8a909c;
+    --accent:#c9a86a;
+    --accent-dim:#7d6a45;
+    --link:#9ec5e8;
+    --read:#7fae8a;
+    --unread:#5c6270;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Source Serif 4", Georgia, serif;
+    font-size:15px;
+    line-height:1.45;
+    padding:28px 20px 80px;
+  }
+  h1{
+    font-family:"Playfair Display", Georgia, serif;
+    font-weight:600;
+    font-size:1.6em;
+    letter-spacing:.02em;
+    margin:0 0 4px;
+    color:var(--text);
+  }
+  .subtitle{
+    color:var(--text-dim);
+    font-size:.85em;
+    margin:0 0 18px;
+    font-style:italic;
+  }
+  .container{max-width:780px;margin:0 auto;}
+
+  .toolbar{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    align-items:center;
+    margin-bottom:8px;
+  }
+  .seg{
+    display:flex;
+    border:1px solid var(--border);
+    border-radius:5px;
+    overflow:hidden;
+  }
+  .seg button{
+    background:var(--panel);
+    border:none;
+    color:var(--text-dim);
+    font-family:inherit;
+    font-size:.75em;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    padding:7px 13px;
+    cursor:pointer;
+    border-right:1px solid var(--border);
+  }
+  .seg button:last-child{border-right:none;}
+  .seg button:hover{color:var(--accent);}
+  .seg button.active{background:var(--accent-dim);color:#14171c;}
+
+  .controls{
+    display:flex;
+    gap:8px;
+    margin-left:auto;
+  }
+  .controls button{
+    background:var(--panel);
+    border:1px solid var(--border);
+    color:var(--text-dim);
+    font-family:inherit;
+    font-size:.75em;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    padding:7px 12px;
+    border-radius:4px;
+    cursor:pointer;
+  }
+  .controls button:hover{color:var(--accent);border-color:var(--accent-dim);}
+
+  .stats{
+    color:var(--text-dim);
+    font-size:.78em;
+    font-style:italic;
+    margin-bottom:18px;
+  }
+  .stats .n-read{color:var(--read);font-style:normal;}
+  .stats .n-unread{color:var(--unread);font-style:normal;}
+
+  .category{
+    border:1px solid var(--border);
+    border-radius:6px;
+    margin-bottom:10px;
+    background:var(--panel);
+    overflow:hidden;
+  }
+  .category-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:11px 14px;
+    cursor:pointer;
+    user-select:none;
+  }
+  .category-header:hover{background:var(--panel-hover);}
+  .category-title{
+    font-family:"Cinzel", "Playfair Display", serif;
+    font-size:.92em;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--accent);
+    display:flex;
+    align-items:center;
+    gap:9px;
+  }
+  .count{
+    color:var(--text-dim);
+    font-size:.78em;
+    font-family:Georgia, serif;
+    font-style:italic;
+  }
+  .chevron{
+    color:var(--text-dim);
+    font-size:.75em;
+    transition:transform .15s ease;
+  }
+  .category.collapsed .chevron{transform:rotate(-90deg);}
+  .category.collapsed .items{display:none;}
+
+  .items{
+    border-top:1px solid var(--border);
+    padding:6px 14px 10px;
+  }
+  .item{
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+    padding:7px 2px;
+    border-bottom:1px solid rgba(255,255,255,.03);
+  }
+  .item:last-child{border-bottom:none;}
+  .status-dot{
+    font-size:.7em;
+    flex-shrink:0;
+    width:11px;
+  }
+  .status-dot.read{color:var(--read);}
+  .status-dot.unread{color:var(--unread);}
+  .item-title a{
+    color:var(--link);
+    text-decoration:none;
+    border-bottom:1px solid rgba(158,197,232,.25);
+  }
+  .item-title a:hover{border-bottom-color:var(--link);}
+  .item-title.no-link{color:var(--text);}
+  .item-meta{
+    color:var(--text-dim);
+    font-size:.78em;
+    font-style:italic;
+    margin-left:auto;
+    white-space:nowrap;
+    padding-left:10px;
+  }
+  .empty-hint{
+    color:var(--text-dim);
+    font-size:.82em;
+    font-style:italic;
+    padding:8px 2px;
+  }
+
+  footer{
+    text-align:center;
+    color:var(--text-dim);
+    font-size:.72em;
+    margin-top:30px;
+    font-style:italic;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Reading List</h1>
+  <p class="subtitle">Papers, articles &amp; books — by category</p>
+
+  <div class="toolbar">
+    <div class="seg" id="typeFilter">
+      <button data-type="all" class="active">All</button>
+      <button data-type="article">Articles</button>
+      <button data-type="book">Books</button>
+    </div>
+    <div class="controls">
+      <button onclick="setAll(false)">Expand All</button>
+      <button onclick="setAll(true)">Collapse All</button>
+    </div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div id="categories"></div>
+
+  <footer>reading-list.html · Family Reference Library</footer>
+</div>
+
+<script>
+function goodreads(title, author){
+  const q = encodeURIComponent([title, author].filter(Boolean).join(" "));
+  return `https://www.goodreads.com/search?q=${q}`;
+}
+
+const READING_LIST = [
+  {
+    id: "research",
+    title: "Research & Theory",
+    items: [
+      { type:"article", title:"The Interdisciplinary Study of Coordination", author:"Malone & Crowston", year:1994, url:"http://ccs.mit.edu/papers/CCSWP157.html", meta:"1994 — ACM Computing Surveys", read:true },
+      { type:"article", title:"The Haken–Kelso–Bunz (HKB) Model: From Matter to Movement to Mind", author:"Kelso", year:2021, url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC7457017/", meta:"2021 — Biological Cybernetics", read:true },
+      { type:"article", title:"Group Dynamics: Adaptation, Coordination, and the Emergence of Leaders", author:"Guastello", year:2008, url:"https://www.cambridge.org/core/books/abs/chaos-and-complexity-in-psychology/group-dynamics-adaptation-coordination-and-the-emergence-of-leaders/BD5EFB93FEB9555D56774E13409EF5EA", meta:"2008 — Ch. 13, Chaos & Complexity in Psychology", read:false },
+      { type:"article", title:"Coordination Dynamics", author:"Kelso", year:2009, url:"https://link.springer.com/rwe/10.1007/978-0-387-30440-3_101", meta:"2009 — Encyclopedia of Complexity & Systems Science", read:false },
+      { type:"article", title:"Coordination Dynamics (FAU Lab)", author:"Haken, Kelso & Bunz", year:2009, url:"https://ccs.fau.edu/hbblab/pdfs/ordered/2009-CD.pdf", meta:"2009", read:false },
+      { type:"article", title:"Incorporating Coordination Dynamics into an Evolutionarily Grounded Science of Intentional Change", author:"Kelso et al.", year:null, url:"https://www.cambridge.org/core/journals/behavioral-and-brain-sciences/article/abs/incorporating-coordination-dynamics-into-an-evolutionarily-grounded-science-of-intentional-change/F507C5B52A30F7F472B4B4505913B9C6", meta:"Behavioral and Brain Sciences", read:false },
+      { type:"article", title:"Origins of Coordination Dynamics", author:"Haken & Kelso", year:1994, url:"https://www.sciencedirect.com/science/article/abs/pii/0167945794900477", meta:"1994 — Biological Cybernetics", read:false }
+    ]
+  },
+  {
+    id: "business-acquisitions",
+    title: "Business Acquisitions & Entrepreneurship",
+    items: [
+      {type:"book", title:"Buy Then Build", author:"W. Deibel", year:null, read:false},
+      {type:"book", title:"HBR Guide to Buying a Small Business", author:"R. Ruback & R. Yudkoff", year:null, read:false}
+    ]
+  },
+  { id:"military-leadership", title:"Military & Leadership", items:[] },
+  { id:"strategy-policy", title:"Strategy & Policy", items:[] },
+  { id:"finance-economics", title:"Finance & Economics", items:[] },
+  { id:"self-development-articles", title:"Self-Development (Articles)", items:[] }
+];
+
+const COLLAPSE_KEY = "reading_list_collapsed_v2";
+const FILTER_KEY = "reading_list_filter_v2";
+
+function loadCollapsedState(){
+  try{ return JSON.parse(localStorage.getItem(COLLAPSE_KEY)) || {}; }catch(e){ return {}; }
+}
+function saveCollapsedState(state){ localStorage.setItem(COLLAPSE_KEY, JSON.stringify(state)); }
+
+function loadFilter(){
+  return localStorage.getItem(FILTER_KEY) || "all";
+}
+function saveFilter(f){ localStorage.setItem(FILTER_KEY, f); }
+
+function itemUrl(item){
+  if (item.url) return item.url;
+  if (item.type === "book") return goodreads(item.title, item.author);
+  return null;
+}
+
+function itemMeta(item){
+  if (item.meta) return item.meta;
+  const parts = [];
+  if (item.author) parts.push(item.author);
+  if (item.year) parts.push(item.year);
+  return parts.join(", ");
+}
+
+function render(){
+  const root = document.getElementById("categories");
+  const collapsed = loadCollapsedState();
+  const filter = loadFilter();
+  root.innerHTML = "";
+
+  let totalShown = 0, totalRead = 0;
+
+  READING_LIST.forEach(cat => {
+    const visibleItems = filter === "all" ? cat.items : cat.items.filter(i => i.type === filter);
+    if (cat.items.length === 0) {
+      if (filter !== "all") return;
+    } else if (visibleItems.length === 0) {
+      return;
+    }
+
+    visibleItems.forEach(i => { totalShown++; if (i.read) totalRead++; });
+
+    const isCollapsed = !!collapsed[cat.id];
+    const wrap = document.createElement("div");
+    wrap.className = "category" + (isCollapsed ? " collapsed" : "");
+    wrap.dataset.id = cat.id;
+
+    const header = document.createElement("div");
+    header.className = "category-header";
+    header.innerHTML = `
+      <span class="category-title"><span class="chevron">▾</span>${cat.title}</span>
+      <span class="count">${visibleItems.length}</span>
+    `;
+    header.addEventListener("click", () => toggleCategory(cat.id));
+
+    const itemsWrap = document.createElement("div");
+    itemsWrap.className = "items";
+
+    if (visibleItems.length === 0) {
+      itemsWrap.innerHTML = `<div class="empty-hint">No entries yet</div>`;
+    } else {
+      visibleItems.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "item";
+        const url = itemUrl(item);
+        const titleHtml = url
+          ? `<span class="item-title"><a href="${url}" target="_blank" rel="noopener">${item.title}</a></span>`
+          : `<span class="item-title no-link">${item.title}</span>`;
+        const meta = itemMeta(item);
+        const dot = item.read
+          ? `<span class="status-dot read" title="Read">●</span>`
+          : `<span class="status-dot unread" title="Unread">○</span>`;
+        row.innerHTML = `
+          ${dot}
+          ${titleHtml}
+          ${meta ? `<span class="item-meta">${meta}</span>` : ""}
+        `;
+        itemsWrap.appendChild(row);
+      });
+    }
+
+    wrap.appendChild(header);
+    wrap.appendChild(itemsWrap);
+    root.appendChild(wrap);
+  });
+
+  document.getElementById("stats").innerHTML =
+    `<span class="n-read">${totalRead} read</span> · <span class="n-unread">${totalShown - totalRead} unread</span> · ${totalShown} total`;
+
+  document.querySelectorAll("#typeFilter button").forEach(b => {
+    b.classList.toggle("active", b.dataset.type === filter);
+  });
+}
+
+function toggleCategory(id){
+  const collapsed = loadCollapsedState();
+  collapsed[id] = !collapsed[id];
+  saveCollapsedState(collapsed);
+  render();
+}
+
+function setAll(collapseAll){
+  const state = {};
+  READING_LIST.forEach(cat => state[cat.id] = collapseAll);
+  saveCollapsedState(state);
+  render();
+}
+
+document.querySelectorAll("#typeFilter button").forEach(b => {
+  b.addEventListener("click", () => {
+    saveFilter(b.dataset.type);
+    render();
+  });
+});
+
+render();
+</script>
+</body>
+</html>
